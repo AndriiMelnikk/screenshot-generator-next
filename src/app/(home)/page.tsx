@@ -22,9 +22,5 @@ export default function Home() {
         });
       });
   }, []);
-  return (
-    <Box position="relative" h="100vh">
-      Home
-    </Box>
-  );
+  return <>Home</>;
 }

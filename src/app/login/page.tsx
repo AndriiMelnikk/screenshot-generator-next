@@ -5,7 +5,7 @@ import { PATH } from '@/constants/paths';
 import { useState } from 'react';
 import { login } from '@/services/auth';
 import { useRouter } from 'next/navigation';
-import LoaderComponent from '@/components/ui/Loader';
+import LoaderComponent from '@/components/ui/loader';
 import { toaster } from '@/components/ui-settings/toaster';
 
 export default function Home() {

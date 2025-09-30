@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { PATH } from '@/constants/paths';
 import { STORAGE_KEYS } from '@/constants/storage';
 import { Box } from '@chakra-ui/react';
-import LoaderComponent from './ui/Loader';
+import LoaderComponent from './ui/loader';
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
