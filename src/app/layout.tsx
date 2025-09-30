@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Provider } from '@/components/ui/provider';
+import { Provider } from '@/components/ui-settings/provider';
+import { Toaster } from '@/components/ui-settings/toaster';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -9,9 +10,12 @@ export const metadata: Metadata = {
 export default function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props;
   return (
-    <html suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <Provider>{children}</Provider>
+        <Provider>
+          <Toaster />
+          {children}
+        </Provider>
       </body>
     </html>
   );
