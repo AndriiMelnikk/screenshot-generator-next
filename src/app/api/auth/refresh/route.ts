@@ -3,7 +3,6 @@ import { jwtVerify, SignJWT } from 'jose';
 import { STORAGE_KEYS, JWT_SECRET, REFRESH_SECRET } from '@/constants/storage';
 
 export async function POST(req: NextRequest) {
-
   try {
     const refreshToken = req.cookies.get(STORAGE_KEYS.REFRESH_TOKEN)?.value;
     if (!refreshToken) {
@@ -31,7 +30,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ token: newAccessToken });
   } catch (err) {
-    console.error('Refresh error:', err);
-    return NextResponse.json({ message: 'Помилка сервера' }, { status: 500 });
+    const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
+    return NextResponse.json({ message }, { status: 500 });
   }
 }

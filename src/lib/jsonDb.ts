@@ -1,5 +1,6 @@
 import { promises as fs } from 'fs';
 import path from 'path';
+import { v4 as uuidv4 } from 'uuid';
 
 import { COLLECTIONS_TYPES } from '@/constants/collections';
 
@@ -101,9 +102,10 @@ export async function initDB(initialData: any = {}) {
 }
 
 // Додавти ID до об'єкта
-const addIdToItem = (item: object) => {
+const addIdToItem: any = (item: object) => {
+  const uniqueId = uuidv4();
   const newItem = {
-    id: 1,
+    id: uniqueId,
     ...item,
   };
   return newItem;

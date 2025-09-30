@@ -1,8 +1,14 @@
 {
   "users": [
     {
-      "name": "Андрій Мельник",
-      "password": "$2b$10$bL8wAQVtnLrU8fkEPSG37Odeqvd3AlSb0rktBKGnjLukWWs.VC/Ri"
+      "id": "a25d1834-daa8-459d-af2b-34d34bd95795",
+      "name": "1234",
+      "password": "$2b$10$uiHVbGsZxJvfPZLglSyRueLS8HpY/COMSk9Po5H5VHj2gV9oheMXK"
+    },
+    {
+      "id": "8a15139b-cc21-4aa5-afe7-11f4170fb637",
+      "name": "1111",
+      "password": "$2b$10$JTBG/OsakuM/HNxaJR2yWep08EtsPBbK9Q4ZgYBygmuiqzCZ6exJ6"
     }
   ]
 }

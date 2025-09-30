@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Provider } from '@/components/ui-settings/provider';
 import { Toaster } from '@/components/ui-settings/toaster';
+import { Box } from '@chakra-ui/react';
 
 export const metadata: Metadata = {
   title: 'Screenshot Generator',
@@ -10,11 +11,13 @@ export const metadata: Metadata = {
 export default function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props;
   return (
-    <html lang="uk" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>
         <Provider>
-          <Toaster />
-          {children}
+          <Box position="relative" h="100vh">
+            <Toaster />
+            {children}
+          </Box>
         </Provider>
       </body>
     </html>
