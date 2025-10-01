@@ -6,6 +6,7 @@ import { COLLECTIONS_TYPES } from '@/constants/collections';
 
 interface AddOptions {
   uniqueFields?: string[];
+  ids?: string[];
 }
 
 const DB_PATH = path.join(process.cwd(), 'data', 'db.json');
@@ -22,23 +23,60 @@ export async function writeDB(data: any): Promise<void> {
 }
 
 // Додавання елемента в масив
+/**
+ * Додає новий елемент у вкладену колекцію будь-якої глибини.
+ * @param collection Наприклад: "users.profiles.images"
+ * @param item Об'єкт, який потрібно додати
+ * @param options ids — масив id для пошуку на кожному рівні, наприклад ["userId", "profileId"]
+ */
 export async function addToCollection<T extends Record<string, any>>(
-  collection: COLLECTIONS_TYPES,
+  collection: string,
   item: T,
   options: AddOptions = {}
 ) {
   const db = await readDB();
   const newItem = addIdToItem(item);
-  db[collection] = db[collection] || [];
+  const keys = collection.split('.');
+
+  let current: any = db;
+  let parent: any = null;
+
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+
+    if (options.ids && options.ids[i]) {
+      const id = options.ids[i];
+
+      if (!Array.isArray(current[key])) {
+        throw new Error(`"${keys.slice(0, i + 1).join('.')}" не є масивом`);
+      }
+
+      const found = current[key].find((el: any) => el.id === id);
+      if (!found) {
+        throw new Error(`Елемент із id="${id}" не знайдено у "${keys.slice(0, i + 1).join('.')}"`);
+      }
+      parent = current[key];
+      current = found;
+    } else {
+      if (i === keys.length - 1) {
+        current[key] = current[key] || [];
+      } else {
+        current[key] = current[key] || [];
+      }
+      parent = current;
+      current = current[key];
+    }
+  }
+
   if (options.uniqueFields?.length) {
     for (const field of options.uniqueFields) {
-      const exists = db[collection].some((el: T) => el[field] === item[field]);
-      if (exists) {
+      if (current.some((el: T) => el[field] === item[field])) {
         throw new Error(`Запис із таким значенням поля "${field}" вже існує: ${item[field]}`);
       }
     }
   }
-  db[collection].push(newItem);
+
+  current.push(newItem);
   await writeDB(db);
   return newItem;
 }

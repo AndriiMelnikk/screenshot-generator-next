@@ -11,16 +11,17 @@ import {
   useFileUploadContext,
 } from '@chakra-ui/react';
 import { useEffect, useState, useRef } from 'react';
-import { toPng } from 'html-to-image';
 import { LuFileImage } from 'react-icons/lu';
-import { saveAvarat } from '@/services/save-avarat';
 import { RiDeleteBin5Line } from 'react-icons/ri';
+import { createProfile } from '@/services/create-profile';
+import { toaster } from '../ui-settings/toaster';
 
 type Props = {
   id?: string;
   img?: string;
   name?: string;
   lastname?: string;
+  controlDrawer: (e: boolean) => void;
 };
 
 type PropsUpload = {
@@ -40,12 +41,13 @@ const FileUploadList: React.FC<PropsUpload> = ({ file, setFile, name, lastname, 
     setFile(files[0]);
   }, [files]);
 
-  console.log(files);
-
   if (!file)
     return (
-      <Avatar.Root colorPalette="pink" boxSize="150px" ref={ref}>
-        <Avatar.Fallback name={name + ' ' + lastname} fontSize="4xl" />
+      <Avatar.Root colorPalette="orange" boxSize="150px" ref={ref}>
+        <Avatar.Fallback
+          name={[name, lastname].filter(Boolean).join(' ') || 'A M'}
+          fontSize="4xl"
+        />
         {img && <Avatar.Image src={img} />}
       </Avatar.Root>
     );
@@ -73,28 +75,41 @@ const FileUploadList: React.FC<PropsUpload> = ({ file, setFile, name, lastname, 
   );
 };
 
-const FormCreateProfile: React.FC<Props> = (profile) => {
+const FormCreateProfile: React.FC<Props> = (props) => {
   const [loading, setLoading] = useState(false);
-  const [name, setName] = useState(profile.name || undefined);
-  const [lastname, setLastname] = useState(profile.lastname || undefined);
-  const [img, setImg] = useState(profile.img || undefined);
+  const [name, setName] = useState(props.name || '');
+  const [lastname, setLastname] = useState(props.lastname || '');
+  const [img, setImg] = useState(props.img || '');
   const [file, setFile] = useState<File | null>(null);
   const ref = useRef(null);
 
-  const handleDownload = async () => {
-    if (!ref.current) return;
-
+  const handleCreateProfile = async () => {
+    setLoading(true);
     try {
-      const dataUrl = await toPng(ref.current, { quality: 1.0 });
+      const res = await createProfile({ name, lastname, img: file });
 
-      await saveAvarat(dataUrl);
-    } catch (err) {
-      console.error('Помилка при створенні зображення:', err);
+      toaster.create({
+        description: res.message,
+        type: 'success',
+        closable: true,
+      });
+
+      props.controlDrawer(false);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
+
+      toaster.create({
+        description: message,
+        type: 'error',
+        closable: true,
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
   const removeImg = () => {
-    setImg(undefined);
+    setImg('');
     setFile(null);
   };
 
@@ -119,11 +134,11 @@ const FormCreateProfile: React.FC<Props> = (profile) => {
               <FileUpload.Trigger asChild>
                 <Button variant="outline" size="sm">
                   <LuFileImage />
-                  {profile.id ? 'Змінити' : 'Завантажити'}
+                  {props.id ? 'Змінити' : 'Завантажити'}
                 </Button>
               </FileUpload.Trigger>
 
-              {profile.id && (
+              {props.id && (
                 <Button variant="surface" size="sm" colorPalette="red" onClick={removeImg}>
                   <RiDeleteBin5Line />
                   Видалити
@@ -147,7 +162,9 @@ const FormCreateProfile: React.FC<Props> = (profile) => {
         onChange={(e) => setLastname(e.target.value)}
       />
 
-      <Button onClick={handleDownload}>Зберегти зміни</Button>
+      <Button onClick={handleCreateProfile} loading={loading}>
+        Зберегти
+      </Button>
     </Stack>
   );
 };
@@ -168,3 +185,15 @@ export default FormCreateProfile;
 //     console.error('Помилка при створенні зображення:', err);
 //   }
 // };
+
+//  const handleDownload = async () => {
+//     if (!ref.current) return;
+
+//     try {
+//       const dataUrl = await toPng(ref.current, { quality: 1.0 });
+
+//       await saveAvarat(dataUrl);
+//     } catch (err) {
+//       console.error('Помилка при створенні зображення:', err);
+//     }
+//   };

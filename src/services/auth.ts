@@ -1,6 +1,5 @@
 import { API_PATH } from '@/constants/paths';
 import { STORAGE_KEYS } from '@/constants/storage';
-import { handle401Retry } from '@/services/auth-utils';
 
 export async function login(name: string, password: string) {
   const res = await fetch(API_PATH.login, {
@@ -53,10 +52,4 @@ export async function register(name: string, password: string) {
   localStorage.setItem(STORAGE_KEYS.TOKEN, data.token);
 
   return data.token;
-}
-
-export async function fetchWithAuth(url: string, options: RequestInit = {}) {
-  const res = await handle401Retry(url, options);
-
-  return res;
 }

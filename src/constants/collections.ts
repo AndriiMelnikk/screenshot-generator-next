@@ -1,6 +1,6 @@
 export const COLLECTIONS = {
   USERS: 'users',
-  PROFILES: 'profiles',
+  PROFILES: 'users.profiles',
 } as const;
 
 export type COLLECTIONS_TYPES = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];

@@ -1,5 +1,6 @@
+'use client';
+
 import { Button, CloseButton, Drawer, Portal } from '@chakra-ui/react';
-import { FiEdit } from 'react-icons/fi';
 import FormCreateProfile from './form-create-profile';
 import { AiOutlineUserDelete } from 'react-icons/ai';
 
@@ -9,11 +10,19 @@ type Props = {
   name?: string;
   lastname?: string;
   Btn: React.ReactElement;
+  controlDrawer: {
+    open: boolean;
+    setOpen: (e: boolean) => void;
+  };
 };
 
-const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn }) => {
+const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn, controlDrawer }) => {
   return (
-    <Drawer.Root size="md">
+    <Drawer.Root
+      open={controlDrawer.open}
+      onOpenChange={(e) => controlDrawer.setOpen(e.open)}
+      size="md"
+    >
       <Drawer.Trigger asChild>{Btn}</Drawer.Trigger>
       <Portal>
         <Drawer.Backdrop />
@@ -25,7 +34,13 @@ const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn }) => {
               </Drawer.Title>
             </Drawer.Header>
             <Drawer.Body>
-              <FormCreateProfile name={name} lastname={lastname} id={id} img={img} />
+              <FormCreateProfile
+                name={name}
+                lastname={lastname}
+                id={id}
+                img={img}
+                controlDrawer={controlDrawer.setOpen}
+              />
             </Drawer.Body>
             <Drawer.Footer>
               {id && (

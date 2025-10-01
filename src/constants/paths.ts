@@ -23,6 +23,7 @@ const PROTECTED_API_PATH = {
   users: API_PATH_PROTECTED_PREFIX + '/users',
   profiles: API_PATH_PROTECTED_PREFIX + '/profiles',
   saveAvatar: API_PATH_PROTECTED_PREFIX + '/save-avatar',
+  createProfile: API_PATH_PROTECTED_PREFIX + '/create-profile',
 };
 
 export const API_PATH = {

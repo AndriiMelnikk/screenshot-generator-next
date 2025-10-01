@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 import { Avatar, Button, Table } from '@chakra-ui/react';
 
 import s from './style.module.css';
@@ -14,6 +16,7 @@ const profiles = [
 ];
 
 const ProfilesTable = () => {
+  const [open, setOpen] = useState(false);
   return (
     <Table.ScrollArea borderWidth="1px" rounded="md">
       <Table.Root size="sm" stickyHeader>
@@ -48,6 +51,7 @@ const ProfilesTable = () => {
                       <FiEdit size="16px" />
                     </Button>
                   }
+                  controlDrawer={{ open, setOpen }}
                 />
               </Table.Cell>
             </Table.Row>

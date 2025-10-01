@@ -1,4 +1,4 @@
-import { Button, Grid, Input, InputGroup, Text } from '@chakra-ui/react';
+import { Grid, Text } from '@chakra-ui/react';
 import ProfilesTable from '@/components/profiles/table';
 import SearchComponent from '@/components/profiles/search';
 import CreateProfileComponent from '@/components/profiles/create-profile';
