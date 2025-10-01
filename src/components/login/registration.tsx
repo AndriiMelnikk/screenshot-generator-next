@@ -27,14 +27,14 @@ const Registratoin = () => {
         type: 'error',
         closable: true,
       });
-    } finally {
+
       setLoading(false);
     }
   };
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <Button variant="outline" size="sm" colorPalette="blue" className={s.bnt_register}>
+        <Button variant="outline" size="sm" colorPalette="green" className={s.bnt_register}>
           Зареєструватись
         </Button>
       </Dialog.Trigger>

@@ -1,26 +1,11 @@
-'use client';
-
-import { toaster } from '@/components/ui-settings/toaster';
-import { API_PATH } from '@/constants/paths';
-import { fetchWithAuth } from '@/services/auth';
-import { Box } from '@chakra-ui/react';
-import { useEffect } from 'react';
+import { Text } from '@chakra-ui/react';
 
 export default function Home() {
-  useEffect(() => {
-    fetchWithAuth(API_PATH.me)
-      .then((res) => {
-        console.log(res, 'все ок');
-      })
-      .catch((err: unknown) => {
-        const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
-
-        toaster.create({
-          description: message,
-          type: 'error',
-          closable: true,
-        });
-      });
-  }, []);
-  return <>Home</>;
+  return (
+    <>
+      <Text textStyle="2xl" textAlign="center" margin="10px 0">
+        Створити скріншот
+      </Text>
+    </>
+  );
 }
