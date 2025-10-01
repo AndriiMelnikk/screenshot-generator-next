@@ -1,8 +1,23 @@
 import { API_PATH, PATH } from '@/constants/paths';
 import { STORAGE_KEYS } from '@/constants/storage';
 
-export async function fetchWithAuth<T = any>(url: string, options: RequestInit = {}): Promise<T> {
+interface FetchWithAuthOptions extends RequestInit {
+  params?: Record<string, string | number | boolean>;
+}
+
+export async function fetchWithAuth<T = any>(
+  url: string,
+  options: FetchWithAuthOptions = {}
+): Promise<T> {
   let token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+
+  if (options.params) {
+    const urlObj = new URL(url, window.location.origin);
+    Object.entries(options.params).forEach(([key, value]) => {
+      urlObj.searchParams.append(key, value.toString());
+    });
+    url = urlObj.toString();
+  }
 
   const makeRequest = async (tokenToUse: string | null) => {
     const headers: HeadersInit = {
@@ -42,23 +57,16 @@ export async function fetchWithAuth<T = any>(url: string, options: RequestInit =
     localStorage.setItem(STORAGE_KEYS.TOKEN, token);
 
     res = await makeRequest(token);
-    if (!res.ok) {
-      localStorage.removeItem(STORAGE_KEYS.TOKEN);
-      window.location.href = PATH.login;
-      throw new Error('Unauthorized');
-    }
   }
 
   if (!res.ok) {
     let errorMsg = `Request failed with status ${res.status}`;
-
     try {
       const errorJson = await res.json();
       errorMsg = errorJson.error || errorJson.message || errorMsg;
     } catch {
       // ігноруємо, якщо не JSON
     }
-
     throw new Error(errorMsg);
   }
 

@@ -1,22 +1,30 @@
-'use client';
-import { useState } from 'react';
-import { Avatar, Button, Table } from '@chakra-ui/react';
+import { Avatar, Box, Button, Table } from '@chakra-ui/react';
 
 import s from './style.module.css';
 import DrawerComponent from './drawer';
 import { FiEdit } from 'react-icons/fi';
+import LoaderComponent from '../ui/loader';
+import { Profile } from '@/types/profile';
+import { Dispatch, SetStateAction } from 'react';
 
-const profiles = [
-  {
-    id: '1',
-    img: 'https://cdn.myanimelist.net/r/84x124/images/characters/9/131317.webp?s=d4b03c7291407bde303bc0758047f6bd',
-    name: 'Саске',
-    lastname: 'Учіха',
-  },
-];
+type Props = {
+  loding: boolean;
+  profiles: Profile[];
+  controlDrawer: {
+    open: boolean;
+    setOpen: (e: boolean) => void;
+  };
+  setCollbackDrawer?: Dispatch<SetStateAction<boolean>>;
+};
 
-const ProfilesTable = () => {
-  const [open, setOpen] = useState(false);
+const ProfilesTable: React.FC<Props> = ({ loding, profiles, controlDrawer, setCollbackDrawer }) => {
+  if (loding) {
+    return (
+      <Box marginTop="40px">
+        <LoaderComponent />
+      </Box>
+    );
+  }
   return (
     <Table.ScrollArea borderWidth="1px" rounded="md">
       <Table.Root size="sm" stickyHeader>
@@ -51,7 +59,8 @@ const ProfilesTable = () => {
                       <FiEdit size="16px" />
                     </Button>
                   }
-                  controlDrawer={{ open, setOpen }}
+                  controlDrawer={{ open: controlDrawer.open, setOpen: controlDrawer.setOpen }}
+                  setCollbackDrawer={setCollbackDrawer}
                 />
               </Table.Cell>
             </Table.Row>

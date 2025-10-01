@@ -3,6 +3,7 @@
 import { Button, CloseButton, Drawer, Portal } from '@chakra-ui/react';
 import FormCreateProfile from './form-create-profile';
 import { AiOutlineUserDelete } from 'react-icons/ai';
+import { Dispatch, SetStateAction } from 'react';
 
 type Props = {
   id?: string;
@@ -14,9 +15,18 @@ type Props = {
     open: boolean;
     setOpen: (e: boolean) => void;
   };
+  setCollbackDrawer?: Dispatch<SetStateAction<boolean>>;
 };
 
-const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn, controlDrawer }) => {
+const DrawerComponent: React.FC<Props> = ({
+  id,
+  img,
+  name,
+  lastname,
+  Btn,
+  controlDrawer,
+  setCollbackDrawer,
+}) => {
   return (
     <Drawer.Root
       open={controlDrawer.open}
@@ -40,6 +50,7 @@ const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn, contro
                 id={id}
                 img={img}
                 controlDrawer={controlDrawer.setOpen}
+                setCollbackDrawer={setCollbackDrawer}
               />
             </Drawer.Body>
             <Drawer.Footer>

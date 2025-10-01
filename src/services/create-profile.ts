@@ -1,6 +1,6 @@
 import { API_PATH } from '@/constants/paths';
 import { ProfileCreateDTO, ProfileCreateWhithOutImgDTO } from '@/types/profile';
-import { fetchWithAuth } from './fetch-with-auth';
+import { fetchWithAuth } from '../lib/fetch-with-auth';
 import fileToBase64 from '@/lib/fileToBase64';
 
 export async function createProfile({ name, lastname, img }: ProfileCreateDTO) {

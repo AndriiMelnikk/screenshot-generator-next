@@ -8,7 +8,45 @@
     {
       "id": "8a15139b-cc21-4aa5-afe7-11f4170fb637",
       "name": "1111",
-      "password": "$2b$10$JTBG/OsakuM/HNxaJR2yWep08EtsPBbK9Q4ZgYBygmuiqzCZ6exJ6"
+      "password": "$2b$10$JTBG/OsakuM/HNxaJR2yWep08EtsPBbK9Q4ZgYBygmuiqzCZ6exJ6",
+      "profiles": [
+        {
+          "id": "20e4b407-00f8-4893-af80-148976b21044",
+          "name": "12",
+          "lastname": "12",
+          "img": "/profiles/ava-1759328394171.png"
+        },
+        {
+          "id": "a9359d80-a05f-47bf-83cf-e847d48e9808",
+          "name": "Площа",
+          "lastname": "Моя",
+          "img": "/profiles/ava-1759331597583.png"
+        },
+        {
+          "id": "0b550458-cd18-4157-bc30-e88d6fcbe1eb",
+          "name": "Микола",
+          "lastname": "Прикола",
+          "img": "/profiles/ava-1759331819936.png"
+        },
+        {
+          "id": "d661c341-c471-4816-8f9b-bd410a6d0d44",
+          "name": "34",
+          "lastname": "фіфа",
+          "img": "/profiles/ava-1759331916618.png"
+        },
+        {
+          "id": "817f9215-efa2-4073-a5f1-93c533535364",
+          "name": "12",
+          "lastname": "12",
+          "img": "/profiles/ava-1759332181552.png"
+        },
+        {
+          "id": "08888138-6b04-413c-b427-fa1bdd3e2fec",
+          "name": "Василь",
+          "lastname": "Міс",
+          "img": "/profiles/ava-1759333168556.png"
+        }
+      ]
     }
   ]
 }

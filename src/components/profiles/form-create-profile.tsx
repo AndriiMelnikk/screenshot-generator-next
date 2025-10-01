@@ -10,7 +10,7 @@ import {
   Stack,
   useFileUploadContext,
 } from '@chakra-ui/react';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, Dispatch, SetStateAction } from 'react';
 import { LuFileImage } from 'react-icons/lu';
 import { RiDeleteBin5Line } from 'react-icons/ri';
 import { createProfile } from '@/services/create-profile';
@@ -23,6 +23,7 @@ type Props = {
   name?: string;
   lastname?: string;
   controlDrawer: (e: boolean) => void;
+  setCollbackDrawer?: Dispatch<SetStateAction<boolean>>;
 };
 
 type PropsUpload = {
@@ -105,6 +106,10 @@ const FormCreateProfile: React.FC<Props> = (props) => {
       });
 
       props.controlDrawer(false);
+
+      if (props.setCollbackDrawer) {
+        props.setCollbackDrawer((e) => !e);
+      }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
 

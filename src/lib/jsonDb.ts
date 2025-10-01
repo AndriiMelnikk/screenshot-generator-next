@@ -82,11 +82,66 @@ export async function addToCollection<T extends Record<string, any>>(
 }
 
 // Отримати всі елементи колекції
-export async function getCollection<T = any>(collection: COLLECTIONS_TYPES): Promise<T[]> {
-  const db = await readDB();
-  return db[collection] || [];
+export interface GetOptions {
+  ids?: string[]; // шлях до конкретного елемента по id
+  filter?: Record<string, any>; // поля для пошуку
+  page?: number; // номер сторінки (1-based)
+  pageSize?: number; // кількість елементів на сторінку
 }
 
+export async function getCollection<T extends Record<string, any>>(
+  collection: string,
+  options: GetOptions = {}
+): Promise<T[]> {
+  const db = await readDB();
+  const keys = collection.split('.');
+
+  let current: any = db;
+
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+
+    if (!current[key]) {
+      return []; // якщо шляху немає — повертаємо порожній масив
+    }
+
+    if (options.ids && options.ids[i]) {
+      const id = options.ids[i];
+      if (!Array.isArray(current[key])) {
+        throw new Error(`"${keys.slice(0, i + 1).join('.')}" не є масивом`);
+      }
+      const found = current[key].find((el: any) => el.id === id);
+      if (!found) {
+        return [];
+      }
+      current = found;
+    } else {
+      current = current[key];
+    }
+  }
+
+  if (!Array.isArray(current)) {
+    throw new Error(`"${collection}" не є масивом`);
+  }
+
+  let result = current as T[];
+
+  // застосовуємо фільтр
+  if (options.filter) {
+    result = result.filter((item) => {
+      return Object.entries(options.filter!).every(([key, value]) => item[key] === value);
+    });
+  }
+
+  // застосовуємо пагінацію
+  if (options.page && options.pageSize) {
+    const start = (options.page - 1) * options.pageSize;
+    const end = start + options.pageSize;
+    result = result.slice(start, end);
+  }
+
+  return result;
+}
 // Знайти елемент за умовою
 export async function findOne<T = any>(
   collection: COLLECTIONS_TYPES,
