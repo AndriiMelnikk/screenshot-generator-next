@@ -14,33 +14,15 @@
       ]
     },
     {
-      "id": "8a15139b-cc21-4aa5-afe7-11f4170fb637",
+      "id": "c272bca7-d554-47fd-a51d-574f55ecee2a",
       "name": "1111",
-      "password": "$2b$10$JTBG/OsakuM/HNxaJR2yWep08EtsPBbK9Q4ZgYBygmuiqzCZ6exJ6",
+      "password": "$2b$10$Ex4gtvQmnAU7BkSd/jgI/euqOSU6zRqEFgIM9p6UdelDBykn.F27y",
       "profiles": [
         {
-          "id": "013e9392-91c8-473c-8403-f128233a2988",
-          "name": "Петро",
-          "lastname": "Щук",
-          "img": "/profiles/ava-1759338761180.png"
-        },
-        {
-          "id": "740eb9aa-d098-4d99-b53b-15ad29b923f1",
-          "name": "Віктор",
-          "lastname": "Мороз",
-          "img": "/profiles/ava-1759338588654.png"
-        },
-        {
-          "id": "b6ca826f-f056-43f0-8b8d-e7b1f7dc1b6b",
-          "name": "Стас",
-          "lastname": "Коз",
-          "img": "/profiles/ava-1759338618002.png"
-        },
-        {
-          "id": "2065b948-f6ab-4970-aa99-b083223e01b7",
-          "name": "Богдан",
-          "lastname": "Богатир",
-          "img": "/profiles/ava-1759338845261.png"
+          "id": "a68a1866-fd34-495a-957f-dc8ebb4d06c7",
+          "name": "1",
+          "lastname": "2",
+          "img": "/profiles/ava-1759340269624.png"
         }
       ]
     }

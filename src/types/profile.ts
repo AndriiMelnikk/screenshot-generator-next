@@ -16,3 +16,8 @@ export type ProfilePutDTO = Omit<Partial<Profile>, 'id' | 'img'> & {
   id: string;
   old_img?: string;
 };
+
+export type ProfileDeleteDTO = {
+  id: string;
+  old_img: string;
+};

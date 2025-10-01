@@ -13,7 +13,7 @@ import {
 import { useEffect, useState, useRef, Dispatch, SetStateAction } from 'react';
 import { LuFileImage } from 'react-icons/lu';
 import { RiDeleteBin5Line } from 'react-icons/ri';
-import { createProfile, putProfile } from '@/services/create-profile';
+import { createProfile, putProfile } from '@/services/profile';
 import { toaster } from '../ui-settings/toaster';
 import { toPng } from 'html-to-image';
 

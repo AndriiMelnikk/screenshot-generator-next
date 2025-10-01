@@ -4,6 +4,7 @@ import { Button, CloseButton, Drawer, Portal } from '@chakra-ui/react';
 import FormCreateProfile from './form-create-profile';
 import { AiOutlineUserDelete } from 'react-icons/ai';
 import { Dispatch, SetStateAction, useState } from 'react';
+import { deleteProfile } from '@/services/profile';
 
 type Props = {
   id?: string;
@@ -16,6 +17,14 @@ type Props = {
 
 const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn, setCollbackDrawer }) => {
   const [open, setOpen] = useState(false);
+
+  const removeProfile = async () => {
+    if (id && img) {
+      await deleteProfile({ id, old_img: img });
+      setOpen(false);
+      if (setCollbackDrawer) setCollbackDrawer((el) => !el);
+    }
+  };
   return (
     <Drawer.Root open={open} onOpenChange={(e) => setOpen(e.open)} size="md">
       <Drawer.Trigger asChild>{Btn}</Drawer.Trigger>
@@ -40,7 +49,7 @@ const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn, setCol
             </Drawer.Body>
             <Drawer.Footer>
               {id && (
-                <Button variant="surface" colorPalette="red">
+                <Button variant="surface" colorPalette="red" onClick={removeProfile}>
                   <AiOutlineUserDelete />
                   Видалити
                 </Button>

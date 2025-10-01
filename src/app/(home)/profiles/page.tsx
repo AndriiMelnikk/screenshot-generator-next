@@ -5,7 +5,7 @@ import ProfilesTable from '@/components/profiles/table';
 import SearchComponent from '@/components/profiles/search';
 import CreateProfileComponent from '@/components/profiles/create-profile';
 import { useEffect, useState } from 'react';
-import { getProfiles } from '@/services/get-profiles';
+import { getProfiles } from '@/services/profile';
 
 import { toaster } from '@/components/ui-settings/toaster';
 import { Profile } from '@/types/profile';

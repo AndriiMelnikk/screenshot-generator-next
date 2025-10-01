@@ -229,6 +229,67 @@ export async function deletePublicFile(filePath: string) {
   }
 }
 
+// Видалення обʼєкту
+
+export interface DeleteOptions {
+  ids?: string[];
+  filter?: Record<string, any>;
+}
+
+export async function deleteFromCollection(
+  collection: string,
+  options: DeleteOptions = {}
+): Promise<boolean> {
+  const db = await readDB();
+  const keys = collection.split('.');
+
+  let current: any = db;
+  let parent: any = null;
+  let keyForParent: string | null = null;
+
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+
+    if (!current[key]) {
+      return false;
+    }
+
+    if (Array.isArray(current[key])) {
+      const id = options.ids?.[i];
+      const filter = options.filter;
+
+      let index = -1;
+
+      if (id) {
+        index = current[key].findIndex((el: any) => el.id === id);
+      } else if (filter) {
+        index = current[key].findIndex((el: any) =>
+          Object.entries(filter).every(([fKey, fValue]) => el[fKey] === fValue)
+        );
+      }
+
+      if (index === -1) return false;
+
+      const isLastLevel = i === keys.length - 1;
+
+      if (isLastLevel) {
+        current[key].splice(index, 1);
+        await writeDB(db);
+        return true;
+      } else {
+        parent = current[key];
+        current = current[key][index];
+        keyForParent = null;
+      }
+    } else {
+      parent = current;
+      keyForParent = key;
+      current = current[key];
+    }
+  }
+
+  return false;
+}
 // Ініціалізація бази даних (створення файлу, якщо не існує)
 export async function initDB(initialData: any = {}) {
   try {
