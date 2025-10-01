@@ -4,27 +4,13 @@
       "id": "a25d1834-daa8-459d-af2b-34d34bd95795",
       "name": "1234",
       "password": "$2b$10$uiHVbGsZxJvfPZLglSyRueLS8HpY/COMSk9Po5H5VHj2gV9oheMXK",
-      "profiles": [
-        {
-          "id": "bf3b1e06-1bca-4409-85d6-51d57ea65637",
-          "name": "1234",
-          "lastname": "4321",
-          "img": "/profiles/ava-1759333285601.png"
-        }
-      ]
+      "profiles": []
     },
     {
       "id": "c272bca7-d554-47fd-a51d-574f55ecee2a",
       "name": "1111",
       "password": "$2b$10$Ex4gtvQmnAU7BkSd/jgI/euqOSU6zRqEFgIM9p6UdelDBykn.F27y",
-      "profiles": [
-        {
-          "id": "a68a1866-fd34-495a-957f-dc8ebb4d06c7",
-          "name": "1",
-          "lastname": "2",
-          "img": "/profiles/ava-1759340269624.png"
-        }
-      ]
+      "profiles": []
     }
   ]
 }

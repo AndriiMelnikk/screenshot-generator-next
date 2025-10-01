@@ -94,8 +94,6 @@ const FormCreateProfile: React.FC<Props> = (props) => {
         if (!ref.current) return;
         const dataUrl = await toPng(ref.current, { quality: 1.0 });
 
-        console.log('Створення фото');
-
         const blob = await (await fetch(dataUrl)).blob();
         img_file = new File([blob], `screenshot-${Date.now()}.png`, { type: 'image/png' });
       }

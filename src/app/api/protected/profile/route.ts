@@ -72,7 +72,7 @@ export async function PUT(req: NextRequest) {
       ids: [user_id, profile_id],
     });
 
-    return NextResponse.json({ profiles: '' });
+    return NextResponse.json({});
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
     return NextResponse.json({ message }, { status: 409 });
@@ -93,7 +93,10 @@ export async function GET(req: NextRequest) {
 
     const { id: user_id } = await getPayload(req);
 
-    const data = await getCollection('users.profiles', { ids: [user_id] });
+    const data = await getCollection('users.profiles', {
+      ids: [user_id],
+      filter: [{ name: search }, { lastname: search }],
+    });
 
     return NextResponse.json({ profiles: data });
   } catch (err) {

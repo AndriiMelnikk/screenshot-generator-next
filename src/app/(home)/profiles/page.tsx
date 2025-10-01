@@ -12,18 +12,18 @@ import { Profile } from '@/types/profile';
 
 export default function Profiles() {
   const [updateTable, setUpdateTable] = useState(false);
-  const [pagination, serPagination] = useState(1);
+  const [search, serSearch] = useState('');
   const [loding, setLoading] = useState(false);
   const [profiles, setProfiles] = useState<Profile[]>([]);
 
   useEffect(() => {
     GetProfiles();
-  }, [updateTable, pagination]);
+  }, [updateTable, search]);
 
   const GetProfiles = async () => {
     setLoading(true);
     try {
-      await getProfiles({ page: pagination }).then((res) => {
+      await getProfiles({ search }).then((res) => {
         setProfiles(res.profiles);
       });
     } catch (err: unknown) {
@@ -44,7 +44,7 @@ export default function Profiles() {
         Профілі
       </Text>
       <Grid templateColumns="1fr 200px" gap="6" margin="10px 0">
-        <SearchComponent />
+        <SearchComponent search={search} serSearch={serSearch} />
         <CreateProfileComponent setCollbackDrawer={setUpdateTable} />
       </Grid>
       <ProfilesTable loding={loding} profiles={profiles} setCollbackDrawer={setUpdateTable} />

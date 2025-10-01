@@ -54,10 +54,10 @@ export async function putProfile({ name, lastname, img, id, old_img }: ProfilePu
     throw new Error(message);
   }
 
-  return { message: 'Профіль створено' };
+  return { message: 'Профіль оновлено' };
 }
 
-export async function getProfiles({ page = 1, search = '' }: { page?: number; search?: string }) {
+export async function getProfiles({ page = 1, search = '1' }: { page?: number; search?: string }) {
   try {
     const profiles = await fetchWithAuth<{ profiles: Profile[] }>(API_PATH.profile, {
       method: 'GET',
