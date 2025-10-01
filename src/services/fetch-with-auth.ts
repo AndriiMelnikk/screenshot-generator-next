@@ -49,6 +49,19 @@ export async function fetchWithAuth<T = any>(url: string, options: RequestInit =
     }
   }
 
+  if (!res.ok) {
+    let errorMsg = `Request failed with status ${res.status}`;
+
+    try {
+      const errorJson = await res.json();
+      errorMsg = errorJson.error || errorJson.message || errorMsg;
+    } catch {
+      // ігноруємо, якщо не JSON
+    }
+
+    throw new Error(errorMsg);
+  }
+
   const contentType = res.headers.get('content-type');
   if (contentType && contentType.includes('application/json')) {
     return res.json() as Promise<T>;

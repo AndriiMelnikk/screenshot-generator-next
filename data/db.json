@@ -8,59 +8,7 @@
     {
       "id": "8a15139b-cc21-4aa5-afe7-11f4170fb637",
       "name": "1111",
-      "password": "$2b$10$JTBG/OsakuM/HNxaJR2yWep08EtsPBbK9Q4ZgYBygmuiqzCZ6exJ6",
-      "profiles": [
-        {
-          "id": "876b1fb0-aa69-4b49-bf5e-e3669db66e31",
-          "name": "",
-          "lastname": ""
-        },
-        {
-          "id": "4eb68ca0-35f0-4abe-b834-fa9d8a78a497",
-          "name": "Петро",
-          "lastname": "Щур"
-        },
-        {
-          "id": "6226da27-cc5e-4625-9aad-cb567676a816",
-          "name": "Петро",
-          "lastname": "Щур"
-        },
-        {
-          "id": "1a662286-7688-465e-8bbf-a5128903e076",
-          "name": "Петро",
-          "lastname": "Щур"
-        },
-        {
-          "id": "b855962f-97e3-48b6-b812-feb468997335",
-          "name": "Петро",
-          "lastname": "Щур"
-        },
-        {
-          "id": "01dd490b-f82f-464e-908f-f8c50fac0783",
-          "name": "23",
-          "lastname": "234"
-        },
-        {
-          "id": "fc0b71ca-b055-43d6-b3c9-05267ed19f24",
-          "name": "23",
-          "lastname": "234"
-        },
-        {
-          "id": "06dfd2b0-a108-4074-ac77-06d7e11bb26a",
-          "name": "23",
-          "lastname": "234"
-        },
-        {
-          "id": "abc2cede-565a-4f19-a06c-93c673f469d9",
-          "name": "123",
-          "lastname": "12"
-        },
-        {
-          "id": "6aa750e8-41ba-4301-90e8-e9f49cf9c0e0",
-          "name": "Віктор",
-          "lastname": "Павлік"
-        }
-      ]
+      "password": "$2b$10$JTBG/OsakuM/HNxaJR2yWep08EtsPBbK9Q4ZgYBygmuiqzCZ6exJ6"
     }
   ]
 }

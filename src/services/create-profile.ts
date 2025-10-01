@@ -1,24 +1,20 @@
 import { API_PATH } from '@/constants/paths';
 import { ProfileCreateDTO, ProfileCreateWhithOutImgDTO } from '@/types/profile';
 import { fetchWithAuth } from './fetch-with-auth';
+import fileToBase64 from '@/lib/fileToBase64';
 
 export async function createProfile({ name, lastname, img }: ProfileCreateDTO) {
-  let user_id = '';
-
   if (!name || !lastname) {
     throw new Error("Ім'я та прізвище маюти бути заповнені");
   }
 
-  try {
-    const res_crete_profile = await fetchWithAuth<ProfileCreateWhithOutImgDTO>(
-      API_PATH.createProfile,
-      {
-        method: 'POST',
-        body: JSON.stringify({ name, lastname }),
-      }
-    );
+  const base64 = await fileToBase64(img);
 
-    user_id = res_crete_profile.id;
+  try {
+    await fetchWithAuth<ProfileCreateWhithOutImgDTO>(API_PATH.createProfile, {
+      method: 'POST',
+      body: JSON.stringify({ name, lastname, img: base64 }),
+    });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
     throw new Error(message);

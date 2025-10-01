@@ -15,6 +15,7 @@ import { LuFileImage } from 'react-icons/lu';
 import { RiDeleteBin5Line } from 'react-icons/ri';
 import { createProfile } from '@/services/create-profile';
 import { toaster } from '../ui-settings/toaster';
+import { toPng } from 'html-to-image';
 
 type Props = {
   id?: string;
@@ -86,7 +87,16 @@ const FormCreateProfile: React.FC<Props> = (props) => {
   const handleCreateProfile = async () => {
     setLoading(true);
     try {
-      const res = await createProfile({ name, lastname, img: file });
+      let img_file = file;
+      if (!file) {
+        if (!ref.current) return;
+        const dataUrl = await toPng(ref.current, { quality: 1.0 });
+
+        const blob = await (await fetch(dataUrl)).blob();
+        img_file = new File([blob], `screenshot-${Date.now()}.png`, { type: 'image/png' });
+      }
+
+      const res = await createProfile({ name, lastname, img: img_file });
 
       toaster.create({
         description: res.message,
@@ -175,7 +185,7 @@ export default FormCreateProfile;
 //   if (!ref.current) return;
 
 //   try {
-//     const dataUrl = await toPng(ref.current, { quality: 1.0 });
+// const dataUrl = await toPng(ref.current, { quality: 1.0 });
 
 //     const link = document.createElement('a');
 //     link.download = 'my-block.png';
