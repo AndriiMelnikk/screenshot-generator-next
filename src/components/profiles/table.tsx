@@ -1,3 +1,5 @@
+'use client';
+
 import { Avatar, Box, Button, Table } from '@chakra-ui/react';
 
 import s from './style.module.css';
@@ -5,19 +7,15 @@ import DrawerComponent from './drawer';
 import { FiEdit } from 'react-icons/fi';
 import LoaderComponent from '../ui/loader';
 import { Profile } from '@/types/profile';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 type Props = {
   loding: boolean;
   profiles: Profile[];
-  controlDrawer: {
-    open: boolean;
-    setOpen: (e: boolean) => void;
-  };
   setCollbackDrawer?: Dispatch<SetStateAction<boolean>>;
 };
 
-const ProfilesTable: React.FC<Props> = ({ loding, profiles, controlDrawer, setCollbackDrawer }) => {
+const ProfilesTable: React.FC<Props> = ({ loding, profiles, setCollbackDrawer }) => {
   if (loding) {
     return (
       <Box marginTop="40px">
@@ -26,7 +24,7 @@ const ProfilesTable: React.FC<Props> = ({ loding, profiles, controlDrawer, setCo
     );
   }
   return (
-    <Table.ScrollArea borderWidth="1px" rounded="md">
+    <Table.ScrollArea borderWidth="1px" rounded="md" height="500px">
       <Table.Root size="sm" stickyHeader>
         <Table.Header>
           <Table.Row bg="bg.subtle">
@@ -41,7 +39,7 @@ const ProfilesTable: React.FC<Props> = ({ loding, profiles, controlDrawer, setCo
           {profiles.map((item) => (
             <Table.Row key={item.id}>
               <Table.Cell textAlign="center">
-                <Avatar.Root shape="square" size="lg">
+                <Avatar.Root shape="square" size="lg" background="transparent">
                   <Avatar.Fallback name="Dan Abramov" />
                   <Avatar.Image src={item.img} />
                 </Avatar.Root>
@@ -59,7 +57,6 @@ const ProfilesTable: React.FC<Props> = ({ loding, profiles, controlDrawer, setCo
                       <FiEdit size="16px" />
                     </Button>
                   }
-                  controlDrawer={{ open: controlDrawer.open, setOpen: controlDrawer.setOpen }}
                   setCollbackDrawer={setCollbackDrawer}
                 />
               </Table.Cell>

@@ -14,3 +14,5 @@ export async function getProfiles({ page = 1, search = '' }: { page?: number; se
     throw new Error(message);
   }
 }
+
+

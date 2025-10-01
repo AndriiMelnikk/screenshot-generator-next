@@ -142,44 +142,91 @@ export async function getCollection<T extends Record<string, any>>(
 
   return result;
 }
-// Знайти елемент за умовою
-export async function findOne<T = any>(
-  collection: COLLECTIONS_TYPES,
-  predicate: (item: T) => boolean
-): Promise<T | undefined> {
-  const data = await getCollection<T>(collection);
-  return data.find(predicate);
+
+// Оновлення колекції
+export interface UpdateOptions {
+  ids?: string[];
+  filter?: Record<string, any>;
 }
 
-// Видалити елемент
-export async function removeFromCollection(
-  collection: COLLECTIONS_TYPES,
-  predicate: (item: string) => boolean
-) {
+export async function updateCollection<T extends Record<string, any>>(
+  collection: string,
+  updates: Partial<T>,
+  options: UpdateOptions = {}
+): Promise<T | null> {
   const db = await readDB();
-  db[collection] = (db[collection] || []).filter((item: any) => !predicate(item));
+  const keys = collection.split('.');
+
+  let current: any = db;
+  let parent: any = null;
+  let keyForParent: string | null = null;
+
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+
+    if (!current[key]) {
+      throw new Error(`"${keys.slice(0, i + 1).join('.')}" не знайдено`);
+    }
+
+    if (Array.isArray(current[key])) {
+      let found: any = null;
+
+      // шукаємо по id, якщо задано
+      if (options.ids && options.ids[i]) {
+        const id = options.ids[i];
+        found = current[key].find((el: any) => el.id === id);
+      }
+      // або шукаємо по filter
+      else if (options.filter) {
+        found = current[key].find((el: any) =>
+          Object.entries(options.filter!).every(([fKey, fValue]) => el[fKey] === fValue)
+        );
+      }
+
+      if (found) {
+        parent = current[key];
+        keyForParent = null; // ми працюємо з елементом масиву
+        current = found;
+      } else {
+        throw new Error(`Елемент не знайдено у "${keys.slice(0, i + 1).join('.')}"`);
+      }
+    } else {
+      parent = current;
+      keyForParent = key;
+      current = current[key];
+    }
+  }
+
+  // оновлюємо знайдений об'єкт
+  Object.assign(current, updates);
+
   await writeDB(db);
-}
-// Оновити елемент
-export async function updateCollectionItem(
-  collection: COLLECTIONS_TYPES,
-  predicate: (item: any) => boolean,
-  update: Partial<any>
-) {
-  const db = await readDB();
-  db[collection] = (db[collection] || []).map((item: any) =>
-    predicate(item) ? { ...item, ...update } : item
-  );
-  await writeDB(db);
+  return current as T;
 }
 
-// Перевірити чи існує елемент
-export async function exists<T = any>(
-  collection: COLLECTIONS_TYPES,
-  predicate: (item: T) => boolean
-): Promise<boolean> {
-  const data = await getCollection<T>(collection);
-  return data.some(predicate);
+/**
+ * Видалити файл з папки public
+ * @param filePath - шлях виду "/profiles/ava-1759333569240.png"
+ */
+export async function deletePublicFile(filePath: string) {
+  if (!filePath) return;
+
+  // прибираємо початковий слеш, якщо є
+  const relativePath = filePath.startsWith('/') ? filePath.slice(1) : filePath;
+
+  // будуємо абсолютний шлях до файлу
+  const absolutePath = path.join(process.cwd(), 'public', relativePath);
+
+  try {
+    await fs.unlink(absolutePath);
+    console.log(`Файл видалено: ${absolutePath}`);
+  } catch (err: any) {
+    if (err.code === 'ENOENT') {
+      console.warn(`Файл не знайдено: ${absolutePath}`);
+    } else {
+      throw err;
+    }
+  }
 }
 
 // Ініціалізація бази даних (створення файлу, якщо не існує)

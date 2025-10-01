@@ -15,8 +15,6 @@ export default function Profiles() {
   const [pagination, serPagination] = useState(1);
   const [loding, setLoading] = useState(false);
   const [profiles, setProfiles] = useState<Profile[]>([]);
-  const [openCreate, setOpenCreate] = useState(false);
-  const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
     GetProfiles();
@@ -47,16 +45,9 @@ export default function Profiles() {
       </Text>
       <Grid templateColumns="1fr 200px" gap="6" margin="10px 0">
         <SearchComponent />
-        <CreateProfileComponent
-          setCollbackDrawer={setUpdateTable}
-          controlDrawer={{ open: openCreate, setOpen: setOpenCreate }}
-        />
+        <CreateProfileComponent setCollbackDrawer={setUpdateTable} />
       </Grid>
-      <ProfilesTable
-        loding={loding}
-        controlDrawer={{ open: openEdit, setOpen: setOpenEdit }}
-        profiles={profiles}
-      />
+      <ProfilesTable loding={loding} profiles={profiles} setCollbackDrawer={setUpdateTable} />
     </>
   );
 }

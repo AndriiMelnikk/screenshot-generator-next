@@ -3,7 +3,7 @@
 import { Button, CloseButton, Drawer, Portal } from '@chakra-ui/react';
 import FormCreateProfile from './form-create-profile';
 import { AiOutlineUserDelete } from 'react-icons/ai';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 type Props = {
   id?: string;
@@ -11,28 +11,13 @@ type Props = {
   name?: string;
   lastname?: string;
   Btn: React.ReactElement;
-  controlDrawer: {
-    open: boolean;
-    setOpen: (e: boolean) => void;
-  };
   setCollbackDrawer?: Dispatch<SetStateAction<boolean>>;
 };
 
-const DrawerComponent: React.FC<Props> = ({
-  id,
-  img,
-  name,
-  lastname,
-  Btn,
-  controlDrawer,
-  setCollbackDrawer,
-}) => {
+const DrawerComponent: React.FC<Props> = ({ id, img, name, lastname, Btn, setCollbackDrawer }) => {
+  const [open, setOpen] = useState(false);
   return (
-    <Drawer.Root
-      open={controlDrawer.open}
-      onOpenChange={(e) => controlDrawer.setOpen(e.open)}
-      size="md"
-    >
+    <Drawer.Root open={open} onOpenChange={(e) => setOpen(e.open)} size="md">
       <Drawer.Trigger asChild>{Btn}</Drawer.Trigger>
       <Portal>
         <Drawer.Backdrop />
@@ -49,7 +34,7 @@ const DrawerComponent: React.FC<Props> = ({
                 lastname={lastname}
                 id={id}
                 img={img}
-                controlDrawer={controlDrawer.setOpen}
+                controlDrawer={setOpen}
                 setCollbackDrawer={setCollbackDrawer}
               />
             </Drawer.Body>

@@ -13,7 +13,7 @@ import {
 import { useEffect, useState, useRef, Dispatch, SetStateAction } from 'react';
 import { LuFileImage } from 'react-icons/lu';
 import { RiDeleteBin5Line } from 'react-icons/ri';
-import { createProfile } from '@/services/create-profile';
+import { createProfile, putProfile } from '@/services/create-profile';
 import { toaster } from '../ui-settings/toaster';
 import { toPng } from 'html-to-image';
 
@@ -89,18 +89,33 @@ const FormCreateProfile: React.FC<Props> = (props) => {
     setLoading(true);
     try {
       let img_file = file;
+      let message = '';
       if (!file) {
         if (!ref.current) return;
         const dataUrl = await toPng(ref.current, { quality: 1.0 });
+
+        console.log('Створення фото');
 
         const blob = await (await fetch(dataUrl)).blob();
         img_file = new File([blob], `screenshot-${Date.now()}.png`, { type: 'image/png' });
       }
 
-      const res = await createProfile({ name, lastname, img: img_file });
+      if (!props.id) {
+        const res = await createProfile({ name, lastname, img: img_file });
+        message = res.message;
+      } else {
+        const res = await putProfile({
+          name,
+          lastname,
+          img: img_file,
+          id: props.id,
+          old_img: props.img,
+        });
+        message = res.message;
+      }
 
       toaster.create({
-        description: res.message,
+        description: message,
         type: 'success',
         closable: true,
       });
@@ -185,30 +200,3 @@ const FormCreateProfile: React.FC<Props> = (props) => {
 };
 
 export default FormCreateProfile;
-
-// const handleDownload = async () => {
-//   if (!ref.current) return;
-
-//   try {
-// const dataUrl = await toPng(ref.current, { quality: 1.0 });
-
-//     const link = document.createElement('a');
-//     link.download = 'my-block.png';
-//     link.href = dataUrl;
-//     link.click();
-//   } catch (err) {
-//     console.error('Помилка при створенні зображення:', err);
-//   }
-// };
-
-//  const handleDownload = async () => {
-//     if (!ref.current) return;
-
-//     try {
-//       const dataUrl = await toPng(ref.current, { quality: 1.0 });
-
-//       await saveAvarat(dataUrl);
-//     } catch (err) {
-//       console.error('Помилка при створенні зображення:', err);
-//     }
-//   };
