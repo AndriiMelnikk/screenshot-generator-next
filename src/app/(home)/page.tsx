@@ -2,9 +2,10 @@
 
 import Chat from '@/components/home/chat';
 import CreateChat from '@/components/home/create-chat';
+import { Profile } from '@/types/profile';
 import { Button, Grid, Text } from '@chakra-ui/react';
 import { toPng } from 'html-to-image';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 export type MessageType = {
   type: 'message';
@@ -108,6 +109,9 @@ const mesaage: (MessageType | DateType)[] = [
 
 export default function Home() {
   const ref = useRef<HTMLDivElement>(null);
+  const [sheets, setSheet] = useState<(MessageType | DateType)[][]>([]);
+  const [selectedSheet, setSelectedSheet] = useState(0);
+  const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
 
   const handleDownload = async () => {
     if (!ref.current) return;
@@ -130,8 +134,14 @@ export default function Home() {
       </Text>
 
       <Grid templateColumns="472px 1fr" gap="6">
-        <Chat ref={ref} mesaage={mesaage} />
-        <CreateChat />
+        <Chat ref={ref} messages={mesaage} />
+        <CreateChat
+          sheets={sheets}
+          setSelectedSheet={setSelectedSheet}
+          setSelectedProfile={setSelectedProfile}
+          selectedProfile={selectedProfile}
+          setSheet={setSheet}
+        />
       </Grid>
     </>
   );

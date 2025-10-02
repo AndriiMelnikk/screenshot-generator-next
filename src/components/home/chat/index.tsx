@@ -6,10 +6,10 @@ import DateComponent from './date';
 import { DateType, MessageType } from '@/app/(home)/page';
 
 interface ChatProps {
-  mesaage: (MessageType | DateType)[];
+  messages: (MessageType | DateType)[];
 }
 
-const Chat = React.forwardRef<HTMLDivElement, ChatProps>(({ mesaage }, ref) => {
+const Chat = React.forwardRef<HTMLDivElement, ChatProps>(({ messages }, ref) => {
   return (
     <Box overflow="scroll" height="80vh" width="100%" border="1px solid grey" borderRadius="30px">
       <div ref={ref}>
@@ -22,7 +22,7 @@ const Chat = React.forwardRef<HTMLDivElement, ChatProps>(({ mesaage }, ref) => {
           pr="63px"
           backgroundColor="white"
         >
-          <For each={mesaage}>
+          <For each={messages}>
             {(item, index) =>
               item.type == 'message' ? (
                 <div key={index}>

@@ -1,17 +1,33 @@
 'use client';
-import React, { useState } from 'react';
+import React, { Dispatch, SetStateAction, useState } from 'react';
 
-import { Box, Text, Center, Grid, Stack, HStack, Avatar, Flex } from '@chakra-ui/react';
+import { Box, Flex } from '@chakra-ui/react';
 import ChagheProfiles from './chaghe-profiles';
 import { Profile } from '@/types/profile';
+import Messages from './message';
+import Screenshot from './sceenshot';
+import { DateType, MessageType } from '@/app/(home)/page';
 
-const CreateChat = () => {
+type Props = {
+  sheets: (MessageType | DateType)[][];
+  selectedProfile: string | null;
+  setSelectedSheet: (el: number) => void;
+  setSelectedProfile: (el: string | null) => void;
+  setSheet: Dispatch<SetStateAction<(MessageType | DateType)[][]>>;
+};
+
+const CreateChat: React.FC<Props> = ({
+  sheets,
+  selectedProfile,
+  setSelectedSheet,
+  setSelectedProfile,
+  setSheet
+}) => {
   const [selection, setSelection] = useState<Profile[]>([]);
-  const [user, setUser] = useState<Profile | null>(null);
 
   const cleanUser = (selection_user: Profile[]) => {
-    if (user && !selection_user.some((item) => item.id === user.id)) {
-      setUser(null);
+    if (selectedProfile && !selection_user.some((item) => item.id === selectedProfile)) {
+      setSelectedProfile(null);
     }
 
     setSelection(selection_user);
@@ -19,15 +35,15 @@ const CreateChat = () => {
 
   return (
     <Box>
-      <Center>
-        <Text fontSize="2xl">Налаштування</Text>
-      </Center>
-      <ChagheProfiles
-        selection={selection}
-        setSelection={cleanUser}
-        user={user}
-        setUser={setUser}
-      />
+      <Flex direction="column" gap="10px">
+        <ChagheProfiles
+          selection={selection}
+          setSelection={cleanUser}
+          setSelectedProfile={setSelectedProfile}
+        />
+        <Screenshot sheets={sheets} setSelectedSheet={setSelectedSheet} setSheet={setSheet} />
+        <Messages />
+      </Flex>
     </Box>
   );
 };
