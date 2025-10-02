@@ -110,7 +110,7 @@ const mesaage: (MessageType | DateType)[] = [
 export default function Home() {
   const ref = useRef<HTMLDivElement>(null);
   const [sheets, setSheet] = useState<(MessageType | DateType)[][]>([[]]);
-  const [selectedSheet, setSelectedSheet] = useState(1);
+  const [selectedSheet, setSelectedSheet] = useState(0);
   const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
 
   const handleDownload = async () => {
@@ -127,6 +127,9 @@ export default function Home() {
     }
   };
 
+  const message_to_screenshot =
+    selectedSheet >= 0 ? sheets[selectedSheet] : sheets.flat().map((el) => ({ ...el }));
+
   return (
     <>
       <Text textStyle="2xl" textAlign="center" margin="10px 0">
@@ -134,13 +137,14 @@ export default function Home() {
       </Text>
 
       <Grid templateColumns="472px 1fr" gap="6">
-        <Chat ref={ref} messages={mesaage} />
+        <Chat ref={ref} messages={message_to_screenshot} />
         <CreateChat
           sheets={sheets}
           setSelectedSheet={setSelectedSheet}
           setSelectedProfile={setSelectedProfile}
           selectedProfile={selectedProfile}
           setSheet={setSheet}
+          selectedSheet={selectedSheet}
         />
       </Grid>
     </>

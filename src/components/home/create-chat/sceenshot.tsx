@@ -64,7 +64,7 @@ const SelectScreenshot: React.FC<PropsSelectScreenshot> = ({ frameworks, setSele
 
 const Screenshot: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => {
   const sheet = sheets.map((el, index) => ({
-    label: `Скриншот_${index + 1} (${el.length} шт.) `,
+    label: `Лист_${index + 1} (${el.length} шт.) `,
     value: String(index),
   }));
 
@@ -75,7 +75,7 @@ const Screenshot: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => 
   const createSheet = () => {
     setSheet((el) => [...el, []]);
     toaster.create({
-      description: 'Скріншот додадо',
+      description: 'Лист додадо',
       type: 'success',
       closable: true,
     });
@@ -85,7 +85,7 @@ const Screenshot: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => 
     <Grid templateColumns="1fr 200px" gap="6">
       <SelectScreenshot frameworks={frameworks} setSelectedSheet={setSelectedSheet} />
       <Button variant="outline" onClick={createSheet}>
-        Новий скріншот
+        Новий ист
       </Button>
     </Grid>
   );
