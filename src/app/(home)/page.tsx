@@ -109,8 +109,8 @@ const mesaage: (MessageType | DateType)[] = [
 
 export default function Home() {
   const ref = useRef<HTMLDivElement>(null);
-  const [sheets, setSheet] = useState<(MessageType | DateType)[][]>([]);
-  const [selectedSheet, setSelectedSheet] = useState(0);
+  const [sheets, setSheet] = useState<(MessageType | DateType)[][]>([[]]);
+  const [selectedSheet, setSelectedSheet] = useState(1);
   const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
 
   const handleDownload = async () => {

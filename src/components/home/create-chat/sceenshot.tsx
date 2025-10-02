@@ -25,7 +25,7 @@ type PropsSelectScreenshot = {
 };
 
 const SelectScreenshot: React.FC<PropsSelectScreenshot> = ({ frameworks, setSelectedSheet }) => {
-  const [value, setValue] = useState<any>();
+  const [value, setValue] = useState<any>(frameworks.items[1].value);
 
   return (
     <Select.Root
