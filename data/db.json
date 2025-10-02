@@ -10,7 +10,20 @@
       "id": "c272bca7-d554-47fd-a51d-574f55ecee2a",
       "name": "1111",
       "password": "$2b$10$Ex4gtvQmnAU7BkSd/jgI/euqOSU6zRqEFgIM9p6UdelDBykn.F27y",
-      "profiles": []
+      "profiles": [
+        {
+          "id": "a2455b16-be3c-43ca-b3bd-84e1dc1f1346",
+          "name": "Борис",
+          "lastname": "Приходько",
+          "img": "/profiles/ava-1759353740993.png"
+        },
+        {
+          "id": "72a7ebf0-0cf1-46d7-8a18-c2e11719f704",
+          "name": "Юлія",
+          "lastname": "Марчик",
+          "img": "/profiles/ava-1759353772277.png"
+        }
+      ]
     }
   ]
 }
