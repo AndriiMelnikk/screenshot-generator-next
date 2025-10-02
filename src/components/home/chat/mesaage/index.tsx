@@ -1,30 +1,30 @@
-import { Avatar, Box, Flex, Image, Text } from '@chakra-ui/react';
-import { IoMdDoneAll } from 'react-icons/io';
+import { Box, Flex } from '@chakra-ui/react';
 import AvatarComponent from './avatar';
 import HeaderComponent from './header';
 import ContentComponent from './content';
+import ForwardedComponent from './forwarded';
+import { MessageType } from '@/app/(home)/page';
 
-interface Props {
-  user?: {
-    id: string;
-    nikname: string;
-    img: string;
-  };
-  text?: string;
-  img?: string;
-  dayAgo?: number;
-  reading?: 'y' | 'n';
-  time?: string;
-}
 
-const MessageComponent: React.FC<Props> = ({ user, text, img, dayAgo, reading, time }) => {
+
+const MessageComponent: React.FC<MessageType> = ({
+  user,
+  text,
+  img,
+  dayAgo,
+  reading,
+  time,
+  forwarded,
+}) => {
   return (
-    <Flex width="505px" gap="10px" align="flex-start" zoom="0.8">
+    <Flex gap="8px" align="flex-start">
       <Box flex="0 0 40px">{user && <AvatarComponent user={user} />}</Box>
 
       <Flex flex="1" direction="column" gap="6px">
         <HeaderComponent user={user} dayAgo={dayAgo} reading={reading} time={time} />
         <ContentComponent text={text} img={img} />
+
+        {forwarded?.length && <ForwardedComponent forwarded={forwarded} />}
       </Flex>
     </Flex>
   );

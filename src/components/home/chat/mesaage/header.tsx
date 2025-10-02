@@ -10,13 +10,20 @@ interface Props {
   dayAgo?: number;
   reading?: 'y' | 'n';
   time?: string;
+  forwarded?: boolean;
 }
 
-const HeaderComponent: React.FC<Props> = ({ user, dayAgo, reading, time }) => {
+const HeaderComponent: React.FC<Props> = ({ user, dayAgo, reading, time, forwarded }) => {
   return (
     <Flex justify="space-between" align="flex-start">
       {user && (
-        <Text fontWeight="bold" color="blue.500" fontSize="14px" mt="-5px" letterSpacing="-0.9px">
+        <Text
+          fontWeight="bold"
+          color="blue.500"
+          fontSize="14px"
+          mt={forwarded ? '0px' : '-5px'}
+          letterSpacing="-0.9px"
+        >
           {user.nikname}
           {dayAgo && (
             <Box as="span" ml="10px" fontWeight="400" color="gray.500">

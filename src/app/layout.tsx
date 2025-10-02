@@ -14,7 +14,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <body>
         <Provider>
-          <Box position="relative" h="100vh">
+          <Box position="relative" h="100vh" overflow="hidden">
             <Toaster />
             {children}
           </Box>

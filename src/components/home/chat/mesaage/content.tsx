@@ -3,9 +3,11 @@ import { Box, Flex, Image, Text } from '@chakra-ui/react';
 interface Props {
   text?: string;
   img?: string;
+  forwarded?: boolean;
+  user?: boolean;
 }
 
-const ContentComponent: React.FC<Props> = ({ text, img }) => {
+const ContentComponent: React.FC<Props> = ({ text, img, forwarded, user }) => {
   return (
     <Flex justify="space-between" align="flex-start" direction="column">
       {img && (
@@ -26,10 +28,10 @@ const ContentComponent: React.FC<Props> = ({ text, img }) => {
 
       {text && (
         <Text
-          lineHeight="20px"
+          lineHeight="21px"
           letterSpacing="-1px"
-          maxW="87%"
-          marginTop="-8px"
+          maxW="85%"
+          marginTop={forwarded && user ? '-30px' : '-8px'}
           whiteSpace="pre-line"
         >
           {text}
