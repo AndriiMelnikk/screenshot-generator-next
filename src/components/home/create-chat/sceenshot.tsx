@@ -65,11 +65,11 @@ const SelectScreenshot: React.FC<PropsSelectScreenshot> = ({ frameworks, setSele
 const Screenshot: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => {
   const sheet = sheets.map((el, index) => ({
     label: `Скриншот_${index + 1} (${el.length} шт.) `,
-    value: String(index + 1),
+    value: String(index),
   }));
 
   const frameworks = createListCollection({
-    items: [{ label: 'Всі повідомлення (12 шт.)', value: '0' }, ...sheet],
+    items: [{ label: 'Всі повідомлення (12 шт.)', value: '-1' }, ...sheet],
   });
 
   const createSheet = () => {
