@@ -4,7 +4,7 @@ import { fetchWithAuth } from '../lib/fetch-with-auth';
 
 export async function getProfiles({ page = 1, search = '' }: { page?: number; search?: string }) {
   try {
-    const profiles = await fetchWithAuth<{ profiles: Profile[] }>(API_PATH.getProfiles, {
+    const profiles = await fetchWithAuth<{ profiles: Profile[] }>(API_PATH.profile, {
       method: 'GET',
       params: { page, search, collection: 'users.profiles' },
     });
@@ -14,5 +14,3 @@ export async function getProfiles({ page = 1, search = '' }: { page?: number; se
     throw new Error(message);
   }
 }
-
-

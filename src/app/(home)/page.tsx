@@ -1,6 +1,7 @@
 'use client';
 
 import Chat from '@/components/home/chat';
+import CreateChat from '@/components/home/create-chat';
 import { Button, Grid, Text } from '@chakra-ui/react';
 import { toPng } from 'html-to-image';
 import { useRef } from 'react';
@@ -130,10 +131,7 @@ export default function Home() {
 
       <Grid templateColumns="472px 1fr" gap="6">
         <Chat ref={ref} mesaage={mesaage} />
-        <div>
-          Створення Скріншота
-          <Button onClick={handleDownload}>Завантажити скріншот</Button>
-        </div>
+        <CreateChat />
       </Grid>
     </>
   );

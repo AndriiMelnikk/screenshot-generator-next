@@ -22,6 +22,12 @@
           "name": "Юлія",
           "lastname": "Марчик",
           "img": "/profiles/ava-1759353772277.png"
+        },
+        {
+          "id": "d3f85dfd-ff84-44ac-8858-d744d9541606",
+          "name": "Микита",
+          "lastname": "Воровий",
+          "img": "/profiles/ava-1759413353816.png"
         }
       ]
     }
