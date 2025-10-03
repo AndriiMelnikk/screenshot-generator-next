@@ -30,9 +30,10 @@ type Props = {
   sheet: (any | MessageType)[];
   addMessage: (message: MessageType | DateType) => void;
   profile: Profile;
+  timeLastSheet?: string;
 };
 
-const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet }) => {
+const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLastSheet }) => {
   const [text, setText] = useState('');
   const [reading, setReading] = useState<string>('undefined');
   const [valueTime, setValueTime] = useState<string>('absolute');
@@ -109,10 +110,10 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet }) => {
         sheet[sheet.length - 1].time &&
         isValidTime(sheet[sheet.length - 1].time)
       ) {
-        console.log(sheet);
+        console.log('уже є повідомлення');
         serTime = addMinutesToTimeJS(sheet[sheet.length - 1].time, minutesToAdd);
       } else {
-        console.log(2);
+        console.log('немає повідомлень', timeLastSheet);
         serTime = addMinutesToTimeJS(dayjs().format('HH:mm'), minutesToAdd);
       }
     }

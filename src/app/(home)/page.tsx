@@ -2,8 +2,7 @@
 
 import Chat from '@/components/home/chat';
 import CreateChat from '@/components/home/create-chat';
-import { Profile } from '@/types/profile';
-import { Button, Grid, Text } from '@chakra-ui/react';
+import { Button, Grid, Center } from '@chakra-ui/react';
 import { toPng } from 'html-to-image';
 import { useRef, useState } from 'react';
 
@@ -26,6 +25,7 @@ export type MessageType = {
 export type DateType = {
   type: 'date';
   text: string;
+  time?: string;
 };
 
 export default function Home() {
@@ -53,9 +53,11 @@ export default function Home() {
 
   return (
     <>
-      <Text textStyle="2xl" textAlign="center" margin="10px 0">
-        Створити скріншот
-      </Text>
+      <Center textStyle="2xl" margin="10px 0">
+        <Button onClick={handleDownload} variant="subtle" colorPalette="green">
+          Завантажити фото
+        </Button>
+      </Center>
 
       <Grid templateColumns="472px 1fr" gap="6">
         <Chat ref={ref} messages={message_to_screenshot} />

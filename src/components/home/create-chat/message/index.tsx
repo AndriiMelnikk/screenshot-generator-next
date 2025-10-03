@@ -23,6 +23,8 @@ const Messages: React.FC<Props> = ({ selectedSheet, setSheet, selectedProfile, s
 
   const profile: Profile = JSON.parse(selectedProfile || '{}');
   const mainSheet = sheets[selectedSheet];
+  const lastSheet = sheets[sheets.length - 1];
+  const timeLastSheet = lastSheet[lastSheet.length - 2]?.time;
 
   const addMessage = (message: MessageType | DateType) => {
     if (selectedSheet >= 0)
@@ -65,7 +67,12 @@ const Messages: React.FC<Props> = ({ selectedSheet, setSheet, selectedProfile, s
 
       <Box mt="30px">
         {box === 'Повідомлення' && (
-          <CompnenStandart addMessage={addMessage} profile={profile} sheet={mainSheet} />
+          <CompnenStandart
+            addMessage={addMessage}
+            profile={profile}
+            sheet={mainSheet}
+            timeLastSheet={timeLastSheet}
+          />
         )}
         {box === 'Переслене повідомлення' && <CompnentForwarded />}
         {box === 'Встановити дату' && <CompnentData addMessage={addMessage} />}
