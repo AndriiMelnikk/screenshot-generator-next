@@ -10,6 +10,8 @@ import { DateType, MessageType } from '@/app/(home)/page';
 import { Profile } from '@/types/profile';
 import { toaster } from '@/components/ui-settings/toaster';
 import dayjs from 'dayjs';
+import fileToBase64 from '@/lib/fileToBase64';
+import { uploadImg } from '@/services/upload';
 
 const reading_frameworks = createListCollection({
   items: [
@@ -78,7 +80,7 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
       closable: true,
     });
 
-  const add = () => {
+  const add = async () => {
     let serTime = time;
 
     if (!profile.id) {
@@ -123,15 +125,21 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
       return;
     }
 
-    console.log(serTime);
-
     const isSameUser = sheet.length > 0 && sheet[sheet.length - 1].user.id === profile.id;
+    let _url = '';
+
+    if (file) {
+      await uploadImg(file).then((res) => {
+        _url = res;
+      });
+    }
 
     const baseMessage: MessageType = {
       type: 'message',
       ...(text && { text }),
       ...(reading && { reading }),
       ...(serTime && { time: serTime }),
+      ...(_url && { img: _url }),
       user: {
         id: profile.id,
         nikname: `${profile.name} ${profile.lastname}`,
