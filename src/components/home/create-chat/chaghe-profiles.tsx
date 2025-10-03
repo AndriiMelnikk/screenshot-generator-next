@@ -125,12 +125,11 @@ const ChagheProfiles: React.FC<Props> = ({ selection, setSelection, setSelectedP
   const members = createListCollection({
     items: selection,
     itemToString: (item) => item.name,
-    itemToValue: (item) => item.id,
+    itemToValue: (item) => JSON.stringify(item),
   });
   return (
     <Grid templateColumns="1fr 200px" gap="6">
       <SelectContainer members={members} setSelectedProfile={setSelectedProfile} />
-
       <DrawerComponent selection={selection} setSelection={setSelection} />
     </Grid>
   );

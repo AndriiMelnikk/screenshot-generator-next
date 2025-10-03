@@ -3,11 +3,10 @@ import React, { useState } from 'react';
 
 import { Box, Button, Flex, Input } from '@chakra-ui/react';
 import { DateType, MessageType } from '@/app/(home)/page';
+import { Profile } from '@/types/profile';
 
 type Props = {
   addMessage: (message: MessageType | DateType) => void;
-  // value: MessageType | DateType | undefined;
-  // setValue: React.Dispatch<React.SetStateAction<MessageType | DateType | undefined>>;
 };
 
 const CompnentData: React.FC<Props> = ({ addMessage }) => {
@@ -17,11 +16,12 @@ const CompnentData: React.FC<Props> = ({ addMessage }) => {
     addMessage({ type: 'date', text: value });
   };
   return (
-    <Flex direction="column" gap="20px">
-      <Input value={value} onChange={(e) => setValue(e.target.value)} placeholder="24 червня" />
-
+    <>
+      <Flex direction="column" gap="20px" mb="20px">
+        <Input value={value} onChange={(e) => setValue(e.target.value)} placeholder="24 червня" />
+      </Flex>
       <Button onClick={add}>Додати повідомлення</Button>
-    </Flex>
+    </>
   );
 };
 

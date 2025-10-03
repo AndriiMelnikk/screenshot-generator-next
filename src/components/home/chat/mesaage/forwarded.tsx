@@ -30,7 +30,7 @@ const ForwardedComponent: React.FC<Props> = ({ forwarded }) => {
               <Flex flex="1" direction="column" gap="6px">
                 <HeaderComponent
                   user={item.user}
-                  dayAgo={item.dayAgo}
+                  timeAgo={item.timeAgo}
                   reading={item.reading}
                   time={item.time}
                   forwarded

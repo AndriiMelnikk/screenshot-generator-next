@@ -62,14 +62,20 @@ const SelectScreenshot: React.FC<PropsSelectScreenshot> = ({ frameworks, setSele
   );
 };
 
-const Screenshot: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => {
+const Sheet: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => {
   const sheet = sheets.map((el, index) => ({
     label: `Лист_${index + 1} (${el.length} шт.) `,
     value: String(index),
   }));
 
+  const getTotalCount = (sheets: (MessageType | DateType)[][]): number => {
+    return sheets.reduce((total, sheet) => {
+      return total + sheet.reduce((sum) => sum + 1, 0);
+    }, 0);
+  };
+
   const frameworks = createListCollection({
-    items: [{ label: 'Всі повідомлення (12 шт.)', value: '-1' }, ...sheet],
+    items: [{ label: `Всі повідомлення (${getTotalCount(sheets)} шт.)`, value: '-1' }, ...sheet],
   });
 
   const createSheet = () => {
@@ -91,4 +97,4 @@ const Screenshot: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => 
   );
 };
 
-export default Screenshot;
+export default Sheet;

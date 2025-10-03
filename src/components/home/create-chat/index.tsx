@@ -5,7 +5,7 @@ import { Box, Flex } from '@chakra-ui/react';
 import ChagheProfiles from './chaghe-profiles';
 import { Profile } from '@/types/profile';
 import Messages from './message';
-import Screenshot from './sceenshot';
+import Sheet from './sheet';
 import { DateType, MessageType } from '@/app/(home)/page';
 
 type Props = {
@@ -43,8 +43,13 @@ const CreateChat: React.FC<Props> = ({
           setSelection={cleanUser}
           setSelectedProfile={setSelectedProfile}
         />
-        <Screenshot sheets={sheets} setSelectedSheet={setSelectedSheet} setSheet={setSheet} />
-        <Messages selectedSheet={selectedSheet} setSheet={setSheet} />
+        <Sheet sheets={sheets} setSelectedSheet={setSelectedSheet} setSheet={setSheet} />
+        <Messages
+          selectedSheet={selectedSheet}
+          setSheet={setSheet}
+          selectedProfile={selectedProfile}
+          sheets={sheets}
+        />
       </Flex>
     </Box>
   );
