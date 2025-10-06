@@ -23,8 +23,8 @@ const Messages: React.FC<Props> = ({ selectedSheet, setSheet, selectedProfile, s
 
   const profile: Profile = JSON.parse(selectedProfile || '{}');
   const mainSheet = sheets[selectedSheet];
-  const lastSheet = sheets[sheets.length - 1];
-  const timeLastSheet = lastSheet[lastSheet.length - 2]?.time;
+  const lastSheet = sheets[sheets.length - 2] || [];
+  const timeLastSheet = lastSheet[lastSheet.length - 1]?.time;
 
   const addMessage = (message: MessageType | DateType) => {
     if (selectedSheet >= 0)

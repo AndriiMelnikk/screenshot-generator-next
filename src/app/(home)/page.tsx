@@ -25,6 +25,7 @@ export type MessageType = {
 export type DateType = {
   type: 'date';
   text: string;
+  time?: string;
 };
 
 export default function Home() {

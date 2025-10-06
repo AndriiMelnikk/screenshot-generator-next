@@ -107,15 +107,9 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
 
       const minutesToAdd = Number(time) || 0;
 
-      if (
-        sheet.length &&
-        sheet[sheet.length - 1].time &&
-        isValidTime(sheet[sheet.length - 1].time)
-      ) {
-        console.log('уже є повідомлення');
-        serTime = addMinutesToTimeJS(sheet[sheet.length - 1].time, minutesToAdd);
+      if (timeLastSheet) {
+        serTime = addMinutesToTimeJS(timeLastSheet, minutesToAdd);
       } else {
-        console.log('немає повідомлень', timeLastSheet);
         serTime = addMinutesToTimeJS(dayjs().format('HH:mm'), minutesToAdd);
       }
     }
@@ -125,7 +119,7 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
       return;
     }
 
-    const isSameUser = sheet.length > 0 && sheet[sheet.length - 1].user.id === profile.id;
+    const isSameUser = sheet.length > 0 && sheet[sheet.length - 1]?.user?.id === profile.id;
     let _url = '';
 
     if (file) {

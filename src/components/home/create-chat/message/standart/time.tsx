@@ -1,4 +1,4 @@
-import { Field, Input, Textarea } from '@chakra-ui/react';
+import { Field, Input } from '@chakra-ui/react';
 
 type Props = {
   value: string;
