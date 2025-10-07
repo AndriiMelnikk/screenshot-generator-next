@@ -28,21 +28,22 @@ const Messages: React.FC<Props> = ({
     'Повідомлення'
   );
 
+  let timeLastSheet;
+
   const profile: Profile = JSON.parse(selectedProfile || '{}');
   const mainSheet = sheets[selectedSheet];
-  const lastSheet = sheets[sheets.length - 2] || [];
-  const timeLastSheet = lastSheet[lastSheet.length - 1]?.time;
+  const lastSheet = sheets[sheets.length - 1] || [];
+  const lastSheet_0 = sheets[sheets.length - 2] || [];
+
+  if (lastSheet.length) {
+    timeLastSheet = lastSheet[lastSheet.length - 1]?.time;
+  }
+
+  if (lastSheet_0.length) {
+    timeLastSheet = lastSheet_0[lastSheet_0.length - 1]?.time;
+  }
 
   const addMessage = (message: MessageType | DateType, forwarded = false) => {
-    if (selectedSheet < 0) {
-      toaster.create({
-        description: 'Оберіть лист',
-        type: 'error',
-        closable: true,
-      });
-      return;
-    }
-
     setSheet((prevSheets) =>
       prevSheets.map((sheet, index) => {
         if (index !== selectedSheet) return sheet;
@@ -120,7 +121,7 @@ const Messages: React.FC<Props> = ({
             timeLastSheet={timeLastSheet}
           />
         )}
-        {box === 'Встановити дату' && <CompnentData addMessage={addMessage} />}
+        {box === 'Встановити дату' && <CompnentData addMessage={addMessage} sheet={mainSheet} />}
       </Box>
     </Box>
   );
