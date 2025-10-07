@@ -63,6 +63,12 @@ const CompnentMessages: React.FC<Props> = ({
       errM('Оберіть профіль');
       return;
     }
+
+    if (!timeAgo) {
+      errM('Оберіть день повідомлення назад');
+      return;
+    }
+
     if (valueTime === 'absolute') {
       if (!time) {
         errM('Встановіть час');
