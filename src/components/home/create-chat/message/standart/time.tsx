@@ -13,7 +13,7 @@ const TimeComponent: React.FC<Props> = ({ value, setTime, valueTime }) => {
       <Input
         value={value}
         onChange={(e) => setTime(e.target.value)}
-        placeholder={valueTime == 'absolute' ? '12:30' : '5'}
+        placeholder={valueTime == 'absolute' ? '12:30' : '5 (хв)'}
       />
     </Field.Root>
   );

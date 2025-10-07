@@ -90,7 +90,7 @@ const ChagheProfilesTable: React.FC<Props> = ({ selection, setSelection }) => {
             <Table.Row>
               <Table.ColumnHeader w="6">
                 <Checkbox.Root
-                  size="sm"
+                  size="md"
                   mt="0.5"
                   aria-label="Select all rows"
                   checked={indeterminate ? 'indeterminate' : selection.length > 0}

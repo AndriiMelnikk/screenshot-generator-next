@@ -36,11 +36,11 @@ const FileUploadList: React.FC<Props> = ({ setFile }) => {
 
 const ImgComponent: React.FC<Props> = ({ setFile }) => {
   return (
-    <FileUpload.Root accept="image/*" maxFiles={1}>
+    <FileUpload.Root accept="image/*" maxFiles={1} gap="6px">
       <FileUpload.Label>Завантажити фото</FileUpload.Label>
       <FileUpload.HiddenInput />
       <FileUpload.Trigger asChild>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="md" width="100%">
           <LuFileImage /> Завантажи фото
         </Button>
       </FileUpload.Trigger>

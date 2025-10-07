@@ -30,7 +30,7 @@ const SelectScreenshot: React.FC<PropsSelectScreenshot> = ({ frameworks, setSele
   return (
     <Select.Root
       collection={frameworks}
-      size="sm"
+      size="md"
       value={value ? [value] : []}
       onValueChange={(val) => {
         setValue(val.value[0]);

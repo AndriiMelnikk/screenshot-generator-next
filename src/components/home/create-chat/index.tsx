@@ -49,6 +49,7 @@ const CreateChat: React.FC<Props> = ({
           setSheet={setSheet}
           selectedProfile={selectedProfile}
           sheets={sheets}
+          selection={selection}
         />
       </Flex>
     </Box>

@@ -10,7 +10,6 @@ import { DateType, MessageType } from '@/app/(home)/page';
 import { Profile } from '@/types/profile';
 import { toaster } from '@/components/ui-settings/toaster';
 import dayjs from 'dayjs';
-import fileToBase64 from '@/lib/fileToBase64';
 import { uploadImg } from '@/services/upload';
 
 const reading_frameworks = createListCollection({
@@ -96,7 +95,6 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
         errM('Встановіть правильний час');
         return;
       }
-      serTime = time;
     }
 
     if (valueTime === 'relative') {
@@ -147,7 +145,7 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
 
   return (
     <Box>
-      <Grid templateRows="50px 220px" templateColumns="repeat(3, 1fr)" gap="6" mb="20px">
+      <Grid templateRows="50px 220px" templateColumns="repeat(4, 1fr)" gap="6" mb="20px">
         <GridItem>
           <SelectedComponent
             set={setValueTime}
@@ -167,6 +165,7 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
             placeholder="Обрати статус"
           />
         </GridItem>
+
         <GridItem colSpan={2}>
           <TextareaComponent setText={setText} value={text} />
         </GridItem>

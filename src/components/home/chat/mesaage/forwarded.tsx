@@ -15,7 +15,17 @@ const ForwardedComponent: React.FC<Props> = ({ forwarded }) => {
     <>
       <Flex alignItems="center" color="gray.500">
         <Box as="span" mr="5px" ml="-3px" mb="-3px">
-          <RiArrowGoForwardLine size="15px" />
+          <svg
+            width="16"
+            height="16"
+            fill="currentColor"
+            aria-hidden="true"
+            className="AttachWallNew__icon vkuiIcon vkuiIcon--16 vkuiIcon--w-16 vkuiIcon--h-16 vkuiIcon--repost_outline_16"
+            display="block"
+            style={{ fill: 'rgb(59,130,220)' }}
+          >
+            <path d="M13.788 4.544 10.99 2.148a.6.6 0 0 0-.99.456V4.25H6.863l-.23.001a4.75 4.75 0 0 0-4.632 4.632L2 9.113v.024l.001.23a4.75 4.75 0 0 0 4.632 4.632l.23.001h3.387a.75.75 0 1 0 0-1.5H6.67A3.25 3.25 0 0 1 3.5 9.124l.001-.205a3.25 3.25 0 0 1 3.374-3.17H10v1.646a.6.6 0 0 0 .99.456l2.798-2.396a.6.6 0 0 0 0-.912Z" />
+          </svg>
         </Box>
         {forwarded?.length} пересланих повідомлень
       </Flex>

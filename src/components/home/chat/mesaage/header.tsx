@@ -45,7 +45,6 @@ const HeaderComponent: React.FC<Props> = ({ user, timeAgo, reading, time, forwar
                 style={{ fill: 'rgb(59,130,220)' }}
               >
                 <path
-                  // fill="currentColor"
                   fillRule="evenodd"
                   d="M10.782 4.721a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 0 1-1.06 0l-2.502-2.5A.75.75 0 0 1 2.28 8.22l1.971 1.97 5.47-5.469a.75.75 0 0 1 1.06 0zm4.248 0a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06l6-6a.75.75 0 0 1 1.06 0"
                   clipRule="evenodd"
