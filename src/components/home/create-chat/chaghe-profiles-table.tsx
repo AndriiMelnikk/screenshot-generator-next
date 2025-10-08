@@ -2,7 +2,7 @@
 
 import SearchComponent from '@/components/profiles/search';
 import { toaster } from '@/components/ui-settings/toaster';
-import LoaderComponent from '@/components/ui/loader';
+import LoaderComponent from '@/components/ui/my-loader';
 import { getProfiles } from '@/services/get-profiles';
 import { Profile } from '@/types/profile';
 import { Avatar, Box, Checkbox, Table } from '@chakra-ui/react';

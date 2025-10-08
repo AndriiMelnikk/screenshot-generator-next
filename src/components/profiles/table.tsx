@@ -5,7 +5,7 @@ import { Avatar, Box, Button, Table } from '@chakra-ui/react';
 import s from './style.module.css';
 import DrawerComponent from './drawer';
 import { FiEdit } from 'react-icons/fi';
-import LoaderComponent from '../ui/loader';
+import LoaderComponent from '../ui/my-loader';
 import { Profile } from '@/types/profile';
 import { Dispatch, SetStateAction } from 'react';
 
