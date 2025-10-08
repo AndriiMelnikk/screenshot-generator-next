@@ -7,7 +7,7 @@ import DrawerComponent from './drawer';
 import { FiEdit } from 'react-icons/fi';
 import LoaderComponent from '../ui/loader';
 import { Profile } from '@/types/profile';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 
 type Props = {
   loding: boolean;

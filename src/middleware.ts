@@ -7,7 +7,7 @@ export async function middleware(req: NextRequest) {
   if (!req.nextUrl.pathname.startsWith(API_PATH_PREFIX)) return NextResponse.next();
 
   const authHeader = req.headers.get('authorization');
-  let accessToken = authHeader?.split(' ')[1];
+  const accessToken = authHeader?.split(' ')[1];
   const refreshToken = req.cookies.get(STORAGE_KEYS.REFRESH_TOKEN)?.value;
 
   if (!accessToken && !refreshToken) {

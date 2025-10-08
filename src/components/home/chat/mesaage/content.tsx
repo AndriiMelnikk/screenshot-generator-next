@@ -22,7 +22,7 @@ const ContentComponent: React.FC<Props> = ({ text, img, forwarded, user }) => {
           mb="15px"
           mt="5px"
         >
-          <Image height="100%" width="100%" src={img} />
+          <Image height="100%" width="100%" src={img}  alt="photo"/>
         </Box>
       )}
 

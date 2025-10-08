@@ -2,8 +2,6 @@ import { Box, Flex, For } from '@chakra-ui/react';
 import AvatarComponent from './avatar';
 import HeaderComponent from './header';
 import ContentComponent from './content';
-
-import { RiArrowGoForwardLine } from 'react-icons/ri';
 import { MessageType } from '@/app/(home)/page';
 
 interface Props {

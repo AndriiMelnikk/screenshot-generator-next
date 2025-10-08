@@ -4,7 +4,7 @@ import { Grid, Text } from '@chakra-ui/react';
 import ProfilesTable from '@/components/profiles/table';
 import SearchComponent from '@/components/profiles/search';
 import CreateProfileComponent from '@/components/profiles/create-profile';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getProfiles } from '@/services/profile';
 
 import { toaster } from '@/components/ui-settings/toaster';
@@ -16,11 +16,7 @@ export default function Profiles() {
   const [loding, setLoading] = useState(false);
   const [profiles, setProfiles] = useState<Profile[]>([]);
 
-  useEffect(() => {
-    GetProfiles();
-  }, [updateTable, search]);
-
-  const GetProfiles = async () => {
+  const GetProfiles = useCallback(async () => {
     setLoading(true);
     try {
       await getProfiles({ search }).then((res) => {
@@ -36,7 +32,11 @@ export default function Profiles() {
       });
     }
     setLoading(false);
-  };
+  }, [search]);
+
+  useEffect(() => {
+    GetProfiles();
+  }, [updateTable, search, GetProfiles]);
 
   return (
     <>

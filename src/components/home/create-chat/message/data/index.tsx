@@ -1,9 +1,8 @@
 'use client';
 import React, { useState } from 'react';
 
-import { Box, Button, Flex, Input } from '@chakra-ui/react';
+import { Button, Flex, Input } from '@chakra-ui/react';
 import { DateType, MessageType } from '@/app/(home)/page';
-import { Profile } from '@/types/profile';
 import { toaster } from '@/components/ui-settings/toaster';
 
 type Props = {

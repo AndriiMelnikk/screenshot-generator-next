@@ -1,6 +1,6 @@
 'use client';
 
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 import { Button } from '@chakra-ui/react';
 import { MdAdd } from 'react-icons/md';
 import DrawerComponent from './drawer';

@@ -6,7 +6,6 @@ import CompnentData from './data';
 import CompnenStandart from './standart';
 import CompnentForwarded from './forwarded';
 import { DateType, MessageType } from '@/app/(home)/page';
-import { toaster } from '@/components/ui-settings/toaster';
 import { Profile } from '@/types/profile';
 
 type Props = {

@@ -3,7 +3,7 @@ import { saveBase64Image } from '@/lib/saveImage';
 
 const uploadPhoto = async (image: string) => {
   try {
-    let { publicPath } = saveBase64Image(image, {
+    const { publicPath } = saveBase64Image(image, {
       folder: 'public/photo',
       extension: 'png',
     });

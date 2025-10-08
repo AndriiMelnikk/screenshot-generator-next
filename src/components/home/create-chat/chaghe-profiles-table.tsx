@@ -6,7 +6,7 @@ import LoaderComponent from '@/components/ui/loader';
 import { getProfiles } from '@/services/get-profiles';
 import { Profile } from '@/types/profile';
 import { Avatar, Box, Checkbox, Table } from '@chakra-ui/react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 type Props = {
   selection: Profile[];
@@ -18,11 +18,7 @@ const ChagheProfilesTable: React.FC<Props> = ({ selection, setSelection }) => {
   const [loding, setLoading] = useState(false);
   const [search, serSearch] = useState('');
 
-  useEffect(() => {
-    GetProfiles();
-  }, [search]);
-
-  const GetProfiles = async () => {
+  const GetProfiles = useCallback(async () => {
     setLoading(true);
     try {
       await getProfiles({ search }).then((res) => {
@@ -38,7 +34,11 @@ const ChagheProfilesTable: React.FC<Props> = ({ selection, setSelection }) => {
       });
     }
     setLoading(false);
-  };
+  }, [search]);
+
+  useEffect(() => {
+    GetProfiles();
+  }, [search]);
 
   const indeterminate = selection.length > 0 && selection.length < profiles.length;
 
