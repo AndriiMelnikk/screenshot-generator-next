@@ -25,6 +25,7 @@ type PropsSelectScreenshot = {
 };
 
 const SelectScreenshot: React.FC<PropsSelectScreenshot> = ({ frameworks, setSelectedSheet }) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [value, setValue] = useState<any>(frameworks.items[1].value);
 
   return (

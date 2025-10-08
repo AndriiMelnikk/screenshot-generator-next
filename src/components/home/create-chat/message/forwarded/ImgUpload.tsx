@@ -14,7 +14,7 @@ const FileUploadList: React.FC<Props> = ({ setFile }) => {
 
   useEffect(() => {
     setFile(files[0]);
-  }, [files]);
+  }, [files, setFile]);
 
   if (files.length === 0) return null;
 

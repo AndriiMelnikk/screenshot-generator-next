@@ -7,6 +7,7 @@ import { toaster } from '@/components/ui-settings/toaster';
 
 type Props = {
   addMessage: (message: MessageType | DateType) => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   sheet: (any | MessageType)[];
 };
 

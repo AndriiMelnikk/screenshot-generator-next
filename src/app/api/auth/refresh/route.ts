@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: 'Refresh токен відсутній' }, { status: 401 });
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let payload: any;
     try {
       const { payload: verifiedPayload } = await jwtVerify(

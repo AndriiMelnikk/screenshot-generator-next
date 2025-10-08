@@ -18,7 +18,7 @@ const SearchComponent: React.FC<Props> = ({ search, serSearch }) => {
     }, 400);
 
     return () => clearTimeout(timeout);
-  }, [localValue]);
+  }, [localValue, serSearch]);
 
   return (
     <InputGroup startElement={<IoIosSearch />}>

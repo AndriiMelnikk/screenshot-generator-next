@@ -31,6 +31,7 @@ const SelectValue = () => {
 };
 
 const SelectProfile: React.FC<PropsSelectContainer> = ({ members, setSelectedProfile, title }) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [value, setValue] = useState<any>();
 
   return (

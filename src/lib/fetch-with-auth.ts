@@ -5,6 +5,7 @@ interface FetchWithAuthOptions extends RequestInit {
   params?: Record<string, string | number | boolean>;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function fetchWithAuth<T = any>(
   url: string,
   options: FetchWithAuthOptions = {}

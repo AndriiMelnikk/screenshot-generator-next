@@ -10,12 +10,14 @@ interface AddOptions {
 const DB_PATH = path.join(process.cwd(), 'data', 'db.json');
 
 // Читання всіх даних
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function readDB<T = any>(): Promise<T> {
   const data = await fs.readFile(DB_PATH, 'utf-8');
   return JSON.parse(data);
 }
 
 // Запис нових даних
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function writeDB(data: any): Promise<void> {
   await fs.writeFile(DB_PATH, JSON.stringify(data, null, 2), 'utf-8');
 }
@@ -27,6 +29,7 @@ export async function writeDB(data: any): Promise<void> {
  * @param item Об'єкт, який потрібно додати
  * @param options ids — масив id для пошуку на кожному рівні, наприклад ["userId", "profileId"]
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function addToCollection<T extends Record<string, any>>(
   collection: string,
   item: T,
@@ -36,8 +39,9 @@ export async function addToCollection<T extends Record<string, any>>(
   const newItem = addIdToItem(item);
   const keys = collection.split('.');
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let current: any = db;
-  let parent: any = null;
+  // let parent: any = null;
 
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i];
@@ -49,11 +53,12 @@ export async function addToCollection<T extends Record<string, any>>(
         throw new Error(`"${keys.slice(0, i + 1).join('.')}" не є масивом`);
       }
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const found = current[key].find((el: any) => el.id === id);
       if (!found) {
         throw new Error(`Елемент із id="${id}" не знайдено у "${keys.slice(0, i + 1).join('.')}"`);
       }
-      parent = current[key];
+      // parent = current[key];
       current = found;
     } else {
       if (i === keys.length - 1) {
@@ -61,7 +66,7 @@ export async function addToCollection<T extends Record<string, any>>(
       } else {
         current[key] = current[key] || [];
       }
-      parent = current;
+      // parent = current;
       current = current[key];
     }
   }
@@ -82,9 +87,11 @@ export async function addToCollection<T extends Record<string, any>>(
 // пошук елемента
 export interface GetOptions {
   ids?: string[]; // шлях до конкретного елемента по id
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   filter?: Record<string, any>; // поля для пошуку
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function getCollection<T extends Record<string, any>>(
   collection: string,
   options: GetOptions = {}
@@ -96,6 +103,7 @@ export async function getCollection<T extends Record<string, any>>(
     throw new Error(`Формат колекції має бути мінімум з двох рівнів, напр. "users.profiles"`);
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let current: any = db;
   for (let i = 0; i < keys.length - 1; i++) {
     const key = keys[i];
@@ -108,6 +116,7 @@ export async function getCollection<T extends Record<string, any>>(
   }
 
   if (options.ids?.length) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     current = current.filter((user: any) => options.ids!.includes(user.id));
   }
 
@@ -123,6 +132,7 @@ export async function getCollection<T extends Record<string, any>>(
   // 🔍 Нова логіка фільтрації
   if (options.filter?.length) {
     result = result.filter((item) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return options.filter!.some((condition: Record<string, any>) => {
         return Object.entries(condition).some(([key, value]) => {
           const fieldValue = item[key];
@@ -141,9 +151,11 @@ export async function getCollection<T extends Record<string, any>>(
 // Оновлення колекції
 export interface UpdateOptions {
   ids?: string[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   filter?: Record<string, any>;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function updateCollection<T extends Record<string, any>>(
   collection: string,
   updates: Partial<T>,
@@ -152,9 +164,10 @@ export async function updateCollection<T extends Record<string, any>>(
   const db = await readDB();
   const keys = collection.split('.');
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let current: any = db;
-  let parent: any = null;
-  let keyForParent: string | null = null;
+  // let parent: any = null;
+  // let keyForParent: string | null = null;
 
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i];
@@ -164,30 +177,33 @@ export async function updateCollection<T extends Record<string, any>>(
     }
 
     if (Array.isArray(current[key])) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       let found: any = null;
 
       // шукаємо по id, якщо задано
       if (options.ids && options.ids[i]) {
         const id = options.ids[i];
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         found = current[key].find((el: any) => el.id === id);
       }
       // або шукаємо по filter
       else if (options.filter) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         found = current[key].find((el: any) =>
           Object.entries(options.filter!).every(([fKey, fValue]) => el[fKey] === fValue)
         );
       }
 
       if (found) {
-        parent = current[key];
-        keyForParent = null; // ми працюємо з елементом масиву
+        // parent = current[key];
+        // keyForParent = null; // ми працюємо з елементом масиву
         current = found;
       } else {
         throw new Error(`Елемент не знайдено у "${keys.slice(0, i + 1).join('.')}"`);
       }
     } else {
-      parent = current;
-      keyForParent = key;
+      // parent = current;
+      // keyForParent = key;
       current = current[key];
     }
   }
@@ -215,6 +231,7 @@ export async function deletePublicFile(filePath: string) {
   try {
     await fs.unlink(absolutePath);
     console.log(`Файл видалено: ${absolutePath}`);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (err: any) {
     if (err.code === 'ENOENT') {
       console.warn(`Файл не знайдено: ${absolutePath}`);
@@ -228,6 +245,7 @@ export async function deletePublicFile(filePath: string) {
 
 export interface DeleteOptions {
   ids?: string[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   filter?: Record<string, any>;
 }
 
@@ -238,9 +256,10 @@ export async function deleteFromCollection(
   const db = await readDB();
   const keys = collection.split('.');
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let current: any = db;
-  let parent: any = null;
-  let keyForParent: string | null = null;
+  // let parent: any = null;
+  // let keyForParent: string | null = null;
 
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i];
@@ -256,8 +275,10 @@ export async function deleteFromCollection(
       let index = -1;
 
       if (id) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         index = current[key].findIndex((el: any) => el.id === id);
       } else if (filter) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         index = current[key].findIndex((el: any) =>
           Object.entries(filter).every(([fKey, fValue]) => el[fKey] === fValue)
         );
@@ -272,13 +293,13 @@ export async function deleteFromCollection(
         await writeDB(db);
         return true;
       } else {
-        parent = current[key];
+        // parent = current[key];
         current = current[key][index];
-        keyForParent = null;
+        // keyForParent = null;
       }
     } else {
-      parent = current;
-      keyForParent = key;
+      // parent = current;
+      // keyForParent = key;
       current = current[key];
     }
   }
@@ -286,6 +307,7 @@ export async function deleteFromCollection(
   return false;
 }
 // Ініціалізація бази даних (створення файлу, якщо не існує)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function initDB(initialData: any = {}) {
   try {
     await fs.access(DB_PATH);
@@ -298,6 +320,7 @@ export async function initDB(initialData: any = {}) {
 }
 
 // Додавти ID до об'єкта
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const addIdToItem: any = (item: object) => {
   const uniqueId = uuidv4();
   const newItem = {

@@ -38,7 +38,7 @@ const ChagheProfilesTable: React.FC<Props> = ({ selection, setSelection }) => {
 
   useEffect(() => {
     GetProfiles();
-  }, [search]);
+  }, [search, GetProfiles]);
 
   const indeterminate = selection.length > 0 && selection.length < profiles.length;
 

@@ -32,6 +32,7 @@ type PropsUpload = {
   img?: string;
   name?: string;
   lastname?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ref?: any;
 };
 
@@ -41,7 +42,7 @@ const FileUploadList: React.FC<PropsUpload> = ({ file, setFile, name, lastname, 
 
   useEffect(() => {
     setFile(files[0]);
-  }, [files]);
+  }, [files, setFile]);
 
   if (!file)
     return (

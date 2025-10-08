@@ -1,6 +1,7 @@
 import { API_PATH } from '@/constants/paths';
 import fileToBase64 from '@/lib/fileToBase64';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function uploadImg(img: any) {
   const base64 = await fileToBase64(img);
 

@@ -18,6 +18,7 @@ const SelectedComponent: React.FC<PropsSelectedStatuseMessage> = ({
   title,
   placeholder,
 }) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [value, setValue] = useState<any>(frameworks.items[0].value);
   return (
     <Select.Root

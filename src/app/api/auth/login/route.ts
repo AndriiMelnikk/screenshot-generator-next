@@ -10,6 +10,7 @@ export async function POST(req: NextRequest) {
     const { name, password } = body;
 
     const db = await readDB();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const user = db.users?.find((u: any) => u.name === name);
     if (!user) return NextResponse.json({ message: 'Користувач не знайдений' }, { status: 401 });
 

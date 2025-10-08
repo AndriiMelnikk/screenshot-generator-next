@@ -13,7 +13,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const uploadPhoto = async (image: string) => {
   try {
-    let { publicPath } = saveBase64Image(image, {
+    const { publicPath } = saveBase64Image(image, {
       folder: 'public/profiles',
       prefix: 'ava',
       extension: 'png',

@@ -14,6 +14,7 @@ import { uploadImg } from '@/services/upload';
 import { addMinutesToTimeJS, isValidTime, reading_frameworks, time_frameworks } from '../until';
 
 type Props = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   sheet: (any | MessageType)[];
   addMessage: (message: MessageType | DateType) => void;
   profile: Profile;

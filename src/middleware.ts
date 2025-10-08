@@ -20,6 +20,7 @@ export async function middleware(req: NextRequest) {
 
   try {
     const { payload } = await jwtVerify(accessToken!, secretKey);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (req as any).user = payload;
     return NextResponse.next();
   } catch {
@@ -37,6 +38,7 @@ export async function middleware(req: NextRequest) {
 
         const response = NextResponse.next();
         response.headers.set('x-access-token', newAccessToken);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (req as any).user = refreshPayload;
         return response;
       } catch {

@@ -16,6 +16,7 @@ import TimeAgoComponent from './timeAgo';
 import { addMinutesToTimeJS, isValidTime, reading_frameworks, time_frameworks } from '../until';
 
 type Props = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   sheet: (any | MessageType)[];
   addMessage: (message: MessageType | DateType, forwarded?: boolean) => void;
   profile: Profile;
