@@ -1,4 +1,5 @@
 import { API_PATH } from '@/constants/paths';
+import { fetchWithAuth } from '@/lib/fetch-with-auth';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function uploadImg(img: File) {
@@ -20,4 +21,12 @@ export async function uploadImg(img: File) {
 
   const { url } = await res.json();
   return url;
+}
+
+export async function countImg() {
+  const res = await fetchWithAuth(API_PATH.uploadPhoto, {
+    method: 'GET',
+  });
+
+  return res.count;
 }
