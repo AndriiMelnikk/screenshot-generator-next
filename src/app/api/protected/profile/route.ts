@@ -64,7 +64,7 @@ export async function PUT(req: NextRequest) {
 
     if (img) {
       const { publicPath } = await saveImg(img, { folder: 'profiles' });
-      imageUrl = '/api/uploads' + publicPath;
+      imageUrl = publicPath;
     }
 
     const data = {
