@@ -30,3 +30,13 @@ export async function countImg() {
 
   return res.count;
 }
+
+export async function cleanCachImg() {
+  const res = await fetchWithAuth(API_PATH.uploadPhoto, {
+    method: 'DELETE',
+  });
+
+  console.log(res);
+
+  return res;
+}
