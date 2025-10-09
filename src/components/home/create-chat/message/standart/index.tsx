@@ -10,7 +10,7 @@ import { DateType, MessageType } from '@/app/(home)/page';
 import { Profile } from '@/types/profile';
 import { toaster } from '@/components/ui-settings/toaster';
 import dayjs from 'dayjs';
-import { uploadImg } from '@/services/upload';
+import { uploadImg } from '@/services/uploadImg';
 import { addMinutesToTimeJS, isValidTime, reading_frameworks, time_frameworks } from '../until';
 
 type Props = {

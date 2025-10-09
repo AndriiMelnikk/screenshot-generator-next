@@ -8,39 +8,35 @@ import {
   getCollection,
   updateCollection,
 } from '@/lib/jsonDb';
-import { saveBase64Image } from '@/lib/saveImage';
+import { saveImg } from '@/lib/saveImg';
 import { NextRequest, NextResponse } from 'next/server';
-
-const uploadPhoto = async (image: string) => {
-  try {
-    const { publicPath } = saveBase64Image(image, {
-      folder: 'public/profiles',
-      prefix: 'ava',
-      extension: 'png',
-    });
-
-    return publicPath;
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Фотографію не завантажено';
-    throw new Error(message);
-  }
-};
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
     const { id: user_id } = await getPayload(req);
 
-    const { name, lastname, img } = body;
+    const formData = await req.formData();
+    const name = formData.get('name') as string;
+    const lastname = formData.get('lastname') as string;
+    const img = formData.get('img') as File | null;
 
-    const url = await uploadPhoto(img);
+    if (!name || !lastname) {
+      return NextResponse.json({ message: 'Імʼя та прізвище обовʼязкові' }, { status: 400 });
+    }
+
+    let imageUrl: string | null = null;
+
+    if (img) {
+      const { publicPath } = await saveImg(img, { folder: 'profiles' });
+      imageUrl = publicPath;
+    }
 
     const profiles = await addToCollection(
       'users.profiles',
-      { name, lastname, img: url },
+      { name, lastname, img: imageUrl },
       { ids: [user_id] }
     );
-    return NextResponse.json({ profiles });
+    return NextResponse.json({ profiles, message: 'Профіль створено' });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
     return NextResponse.json({ message }, { status: 409 });
@@ -49,12 +45,14 @@ export async function POST(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
-    const body = await req.json();
     const { id: user_id } = await getPayload(req);
 
-    const { name, lastname, img, id: profile_id, old_img } = body;
-
-    const url = await uploadPhoto(img);
+    const formData = await req.formData();
+    const name = formData.get('name') as string;
+    const profile_id = formData.get('id') as string;
+    const lastname = formData.get('lastname') as string;
+    const old_img = formData.get('old_img') as string;
+    const img = formData.get('img') as File | null;
 
     if (old_img) {
       try {
@@ -62,10 +60,17 @@ export async function PUT(req: NextRequest) {
       } catch {}
     }
 
+    let imageUrl: string | null = null;
+
+    if (img) {
+      const { publicPath } = await saveImg(img, { folder: 'profiles' });
+      imageUrl = publicPath;
+    }
+
     const data = {
       ...(name && { name }),
       ...(lastname && { lastname }),
-      ...(img && { img: url }),
+      ...(img && { img: imageUrl }),
     };
 
     await updateCollection('users.profiles', data, {

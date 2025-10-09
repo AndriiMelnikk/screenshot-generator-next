@@ -1,31 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { saveBase64Image } from '@/lib/saveImage';
-
-const uploadPhoto = async (image: string) => {
-  try {
-    const { publicPath } = saveBase64Image(image, {
-      folder: 'public/photo',
-      extension: 'png',
-    });
-
-    return publicPath;
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Фотографію не завантажено';
-    throw new Error(message);
-  }
-};
+import { saveImg } from '@/lib/saveImg';
+import getPayload from '@/lib/getPayload';
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const { id: user_id } = await getPayload(req);
+    const formData = await req.formData();
+    const file = formData.get('file') as File;
 
-    const { img } = body;
+    if (!file) {
+      return NextResponse.json({ message: 'Файл не передано' }, { status: 400 });
+    }
+    const { publicPath } = await saveImg(file, { folder: 'message', prefix: user_id });
 
-    const url = await uploadPhoto(img);
-
-    console.log(url);
-
-    return NextResponse.json({ url });
+    return NextResponse.json({ url: publicPath });
   } catch (err) {
     console.log(1);
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';

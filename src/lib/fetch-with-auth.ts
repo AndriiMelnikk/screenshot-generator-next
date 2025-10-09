@@ -5,13 +5,13 @@ interface FetchWithAuthOptions extends RequestInit {
   params?: Record<string, string | number | boolean>;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function fetchWithAuth<T = any>(
   url: string,
   options: FetchWithAuthOptions = {}
 ): Promise<T> {
   let token = localStorage.getItem(STORAGE_KEYS.TOKEN);
 
+  // додаємо параметри до URL
   if (options.params) {
     const urlObj = new URL(url, window.location.origin);
     Object.entries(options.params).forEach(([key, value]) => {
@@ -21,23 +21,34 @@ export async function fetchWithAuth<T = any>(
   }
 
   const makeRequest = async (tokenToUse: string | null) => {
-    const headers: HeadersInit = {
-      ...(options.headers || {}),
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+    // створюємо копію headers у вигляді звичайного об’єкта
+    const headers: Record<string, string> = {
+      ...(options.headers as Record<string, string>),
       ...(tokenToUse ? { Authorization: `Bearer ${tokenToUse}` } : {}),
     };
 
-    return fetch(url, { ...options, headers });
+    // якщо це не FormData — додаємо Content-Type
+    const isFormData = options.body instanceof FormData;
+    if (!isFormData && options.body && !headers['Content-Type']) {
+      headers['Content-Type'] = 'application/json';
+    }
+
+    return fetch(url, {
+      ...options,
+      headers,
+    });
   };
 
   let res = await makeRequest(token);
 
+  // якщо сервер повернув новий токен
   const newAccessToken = res.headers.get('x-access-token');
   if (newAccessToken && newAccessToken !== token) {
     localStorage.setItem(STORAGE_KEYS.TOKEN, newAccessToken);
     token = newAccessToken;
   }
 
+  // якщо токен прострочений
   if (res.status === 401) {
     const refreshRes = await fetch(API_PATH.refresh, { method: 'POST' });
 
@@ -49,6 +60,7 @@ export async function fetchWithAuth<T = any>(
 
     const refreshData = await refreshRes.json();
     token = refreshData.token;
+
     if (!token) {
       localStorage.removeItem(STORAGE_KEYS.TOKEN);
       window.location.href = PATH.login;
@@ -66,13 +78,13 @@ export async function fetchWithAuth<T = any>(
       const errorJson = await res.json();
       errorMsg = errorJson.error || errorJson.message || errorMsg;
     } catch {
-      // ігноруємо, якщо не JSON
+      // не JSON
     }
     throw new Error(errorMsg);
   }
 
   const contentType = res.headers.get('content-type');
-  if (contentType && contentType.includes('application/json')) {
+  if (contentType?.includes('application/json')) {
     return res.json() as Promise<T>;
   }
 

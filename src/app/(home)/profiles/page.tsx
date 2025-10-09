@@ -9,6 +9,7 @@ import { getProfiles } from '@/services/profile';
 
 import { toaster } from '@/components/ui-settings/toaster';
 import { Profile } from '@/types/profile';
+import CleanCash from '@/components/profiles/clean-cash';
 
 export default function Profiles() {
   const [updateTable, setUpdateTable] = useState(false);
@@ -43,7 +44,8 @@ export default function Profiles() {
       <Text textStyle="2xl" textAlign="center" margin="10px 0">
         Профілі
       </Text>
-      <Grid templateColumns="1fr 200px" gap="6" margin="10px 0">
+      <Grid templateColumns="200px 1fr 200px" gap="6" margin="10px 0">
+        <CleanCash />
         <SearchComponent search={search} serSearch={serSearch} />
         <CreateProfileComponent setCollbackDrawer={setUpdateTable} />
       </Grid>

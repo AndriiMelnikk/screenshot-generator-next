@@ -8,7 +8,7 @@ import ImgComponent from './ImgUpload';
 import { DateType, MessageType } from '@/app/(home)/page';
 import { Profile } from '@/types/profile';
 import { toaster } from '@/components/ui-settings/toaster';
-import { uploadImg } from '@/services/upload';
+import { uploadImg } from '@/services/uploadImg';
 import SelectProfile from '@/components/ui/selectProfile';
 import SelectedComponent from './select';
 import dayjs from 'dayjs';

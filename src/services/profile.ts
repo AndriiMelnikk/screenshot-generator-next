@@ -7,50 +7,67 @@ import {
   ProfilePutDTO,
 } from '@/types/profile';
 import { fetchWithAuth } from '../lib/fetch-with-auth';
-import fileToBase64 from '@/lib/fileToBase64';
 
 export async function createProfile({ name, lastname, img }: ProfileCreateDTO) {
   if (!name || !lastname) {
-    throw new Error("Ім'я та прізвище маюти бути заповнені");
+    throw new Error("Ім'я та прізвище мають бути заповнені");
   }
 
-  const base64 = await fileToBase64(img);
+  const formData = new FormData();
+  formData.append('name', name);
+  formData.append('lastname', lastname);
+
+  if (img) {
+    formData.append('img', img);
+  }
 
   try {
-    await fetchWithAuth<ProfileCreateWhithOutImgDTO>(API_PATH.profile, {
+    const res = await fetch(API_PATH.profile, {
       method: 'POST',
-      body: JSON.stringify({ name, lastname, img: base64 }),
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('auth-token') || ''}`,
+      },
+      body: formData,
     });
+
+    if (!res.ok) {
+      const data = await res.json();
+      throw new Error(data.message || 'Помилка створення профілю');
+    }
+
+    return await res.json();
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
     throw new Error(message);
   }
-
-  return { message: 'Профіль створено' };
 }
 
-export async function putProfile({ name, lastname, img, id, old_img }: ProfilePutDTO) {
+export async function putProfile({ name, lastname, img, id, old_img = '' }: ProfilePutDTO) {
   if (!name || !lastname) {
     throw new Error("Ім'я та прізвище маюти бути заповнені");
   }
 
-  const base64 = await fileToBase64(img);
+  const formData = new FormData();
+  formData.append('name', name);
+  formData.append('lastname', lastname);
+  formData.append('id', id);
+  formData.append('old_img', old_img);
 
-  const data = {
-    id,
-    ...(name && { name }),
-    ...(lastname && { lastname }),
-    ...(old_img && { old_img }),
-    ...(img && { img: base64 }),
-  };
+  if (img) {
+    formData.append('img', img);
+  }
 
   try {
     await fetchWithAuth<ProfileCreateWhithOutImgDTO>(API_PATH.profile, {
       method: 'PUT',
-      body: JSON.stringify(data),
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('auth-token') || ''}`,
+      },
+      body: formData,
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
+    console.log(message);
     throw new Error(message);
   }
 
