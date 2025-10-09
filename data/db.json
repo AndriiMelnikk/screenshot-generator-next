@@ -1,58 +1,21 @@
 {
   "users": [
     {
-      "id": "4f09464d-0960-4ced-814e-ab6863b3e7dd",
+      "id": "db1615d3-455e-4289-aaca-bfb4f5831db1",
       "name": "1234",
-      "password": "$2b$10$aE./uUd5chdE2DJzJVaCwutUQXwxZSURjH2mtl6kn92WFmOFXcfAu",
+      "password": "$2b$10$xMDIjTMRRtS69QCzKSciFevj1DvnYRaRt9aKSI6wOLEOriuZ8Vt/i",
       "profiles": [
         {
-          "id": "f4400929-2dac-456e-9517-f7e1f189269a",
-          "name": "123",
-          "lastname": "123",
-          "img": "/profiles/ava-1759986062214.png"
-        }
-      ]
-    },
-    {
-      "id": "ddf9f9ee-0ae3-4c33-bb69-ddaf51ecb3e3",
-      "name": "1212",
-      "password": "$2b$10$DLx9.jT5nkBmb5KrfQnyKuhzRpUXZXzh/BVfTv68ajr9bUXQQtoNe",
-      "profiles": [
-        {
-          "id": "92cf5f3e-630f-4bb1-abbe-281b1cd4f8bc",
-          "name": "1",
-          "lastname": "1",
-          "img": "/profiles/img-1759986640183.png"
+          "id": "88df2a84-34b0-43dd-8498-70470dc66937",
+          "name": "Петро",
+          "lastname": "Щур",
+          "img": "/api/uploads/profiles/img_1759993859002.png"
         },
         {
-          "id": "ce47bbef-2308-47e6-8eba-35ba0a3e5bde",
-          "name": "89",
-          "lastname": "78",
-          "img": "/profiles/img-1759986738628.png"
-        },
-        {
-          "id": "d86184c4-9405-4c54-97b5-cab733d7b16e",
-          "name": "345",
-          "lastname": "234",
-          "img": "/profiles/img-1759987806549.png"
-        },
-        {
-          "id": "34ed4879-5dec-4081-8ea7-721d87f9e227",
-          "name": "123",
-          "lastname": "123",
-          "img": "/profiles/img-1759987514356.png"
-        },
-        {
-          "id": "088647c6-90f2-4c3f-868b-cbbd030feb61",
-          "name": "dg",
-          "lastname": "pdf",
-          "img": "/profiles/img_1759989702486.png"
-        },
-        {
-          "id": "002949b3-bff2-4824-9578-5ec45c336e15",
+          "id": "4cc49abf-8fca-47a7-9a69-a03cf2923d03",
           "name": "12",
           "lastname": "12",
-          "img": "/profiles/img_1759989498965.png"
+          "img": "/api/uploads/profiles/img_1759994109270.png"
         }
       ]
     }

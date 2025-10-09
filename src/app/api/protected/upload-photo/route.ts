@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ message: 'Користувач не знайдений' }, { status: 400 });
     }
 
-    const messagesDir = path.join(process.cwd(), 'public', 'messages');
+    const messagesDir = path.join(process.cwd(), 'uploads', 'messages');
 
     if (!fs.existsSync(messagesDir)) {
       return NextResponse.json({ count: 0 });
@@ -57,7 +57,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ message: 'Користувач не знайдений' }, { status: 400 });
     }
 
-    const messagesDir = path.join(process.cwd(), 'public', 'messages');
+    const messagesDir = path.join(process.cwd(), 'uploads', 'messages');
 
     if (!fs.existsSync(messagesDir)) {
       return NextResponse.json({ deletedCount: 0 });

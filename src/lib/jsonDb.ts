@@ -216,7 +216,7 @@ export async function updateCollection<T extends Record<string, any>>(
 }
 
 /**
- * Видалити файл з папки public
+ * Видалити файл з папки uploads
  * @param filePath - шлях виду "/profiles/ava-1759333569240.png"
  */
 export async function deletePublicFile(filePath: string) {
@@ -226,7 +226,7 @@ export async function deletePublicFile(filePath: string) {
   const relativePath = filePath.startsWith('/') ? filePath.slice(1) : filePath;
 
   // будуємо абсолютний шлях до файлу
-  const absolutePath = path.join(process.cwd(), 'public', relativePath);
+  const absolutePath = path.join(process.cwd(), 'uploads', relativePath);
 
   try {
     await fs.unlink(absolutePath);
