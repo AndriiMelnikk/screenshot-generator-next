@@ -14,6 +14,7 @@ type Props = {
   selectedProfile: string | null;
   setSheet: Dispatch<SetStateAction<(MessageType | DateType)[][]>>;
   selection: Profile[];
+  mainProfile?: string | null;
 };
 
 const Messages: React.FC<Props> = ({
@@ -22,6 +23,7 @@ const Messages: React.FC<Props> = ({
   selectedProfile,
   sheets,
   selection,
+  mainProfile = null,
 }) => {
   const [box, setBox] = useState<'Повідомлення' | 'Переслене повідомлення' | 'Встановити дату'>(
     'Повідомлення'
@@ -109,6 +111,7 @@ const Messages: React.FC<Props> = ({
             profile={profile}
             sheet={mainSheet}
             timeLastSheet={timeLastSheet}
+            mainProfile={mainProfile}
           />
         )}
         {box === 'Переслене повідомлення' && (
@@ -118,6 +121,7 @@ const Messages: React.FC<Props> = ({
             sheet={mainSheet}
             selection={selection}
             timeLastSheet={timeLastSheet}
+            mainProfile={mainProfile}
           />
         )}
         {box === 'Встановити дату' && <CompnentData addMessage={addMessage} sheet={mainSheet} />}

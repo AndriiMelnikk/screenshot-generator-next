@@ -11,18 +11,22 @@ import { DateType, MessageType } from '@/app/(home)/page';
 type Props = {
   sheets: (MessageType | DateType)[][];
   selectedProfile: string | null;
+  mainProfile?: string | null;
   selectedSheet: number;
   setSelectedSheet: (el: number) => void;
   setSelectedProfile: (el: string | null) => void;
+  setMainProfile?: (el: string | null) => void;
   setSheet: Dispatch<SetStateAction<(MessageType | DateType)[][]>>;
 };
 
 const CreateChat: React.FC<Props> = ({
   sheets,
   selectedProfile,
+  mainProfile = null,
   selectedSheet,
   setSelectedSheet,
   setSelectedProfile,
+  setMainProfile = () => {},
   setSheet,
 }) => {
   const [selection, setSelection] = useState<Profile[]>([]);
@@ -42,6 +46,8 @@ const CreateChat: React.FC<Props> = ({
           selection={selection}
           setSelection={cleanUser}
           setSelectedProfile={setSelectedProfile}
+          mainProfile={mainProfile || null}
+          setMainProfile={setMainProfile || (() => {})}
         />
         <Sheet sheets={sheets} setSelectedSheet={setSelectedSheet} setSheet={setSheet} />
         <Messages
@@ -50,6 +56,7 @@ const CreateChat: React.FC<Props> = ({
           selectedProfile={selectedProfile}
           sheets={sheets}
           selection={selection}
+          mainProfile={mainProfile}
         />
       </Flex>
     </Box>

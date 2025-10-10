@@ -33,6 +33,7 @@ export default function Home() {
   const [sheets, setSheet] = useState<(MessageType | DateType)[][]>([[]]);
   const [selectedSheet, setSelectedSheet] = useState(0);
   const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
+  const [mainProfile, setMainProfile] = useState<string | null>(null);
 
   const handleDownload = async () => {
     if (!ref.current) return;
@@ -66,6 +67,8 @@ export default function Home() {
           setSelectedSheet={setSelectedSheet}
           setSelectedProfile={setSelectedProfile}
           selectedProfile={selectedProfile}
+          mainProfile={mainProfile}
+          setMainProfile={setMainProfile}
           setSheet={setSheet}
           selectedSheet={selectedSheet}
         />

@@ -13,7 +13,7 @@ import SelectProfile from '@/components/ui/selectProfile';
 import SelectedComponent from './select';
 import dayjs from 'dayjs';
 import TimeAgoComponent from './timeAgo';
-import { addMinutesToTimeJS, isValidTime, reading_frameworks, time_frameworks } from '../until';
+import { addMinutesToTimeJS, isValidTime, time_frameworks } from '../until';
 
 type Props = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -22,6 +22,7 @@ type Props = {
   profile: Profile;
   selection: Profile[];
   timeLastSheet?: string;
+  mainProfile?: string | null;
 };
 
 const CompnentMessages: React.FC<Props> = ({
@@ -30,9 +31,10 @@ const CompnentMessages: React.FC<Props> = ({
   sheet,
   selection,
   timeLastSheet,
+  mainProfile = null,
 }) => {
   const [text, setText] = useState('');
-  const [reading, setReading] = useState<string>('undefined');
+  // reading is automatic now
   const [valueTime, setValueTime] = useState<string>('absolute');
   const [time, setTime] = useState('');
   const [timeAgo, setTimeAgo] = useState('');
@@ -114,9 +116,10 @@ const CompnentMessages: React.FC<Props> = ({
       });
     }
 
+    const isMain = !!mainProfile && (JSON.parse(mainProfile || '{}') as Profile).id === profile.id;
     const baseMessage: MessageType = {
       type: 'message',
-      ...(reading && { reading }),
+      ...(isMain ? {} : { reading: 'y' }),
       ...(serTime && { time: serTime }),
       user: {
         id: profile.id,
@@ -136,7 +139,7 @@ const CompnentMessages: React.FC<Props> = ({
           ...(text && { text }),
           ...(_url && { img: _url }),
           ...(timeAgo && { timeAgo }),
-          reading: 'undefined',
+          ...(isMain ? {} : { reading: 'y' }),
         },
       ],
     };
@@ -165,14 +168,7 @@ const CompnentMessages: React.FC<Props> = ({
           <TimeComponent value={time} setTime={setTime} valueTime={valueTime} />
         </GridItem>
 
-        <GridItem>
-          <SelectedComponent
-            set={setReading}
-            frameworks={reading_frameworks}
-            title="Статус повідомлення"
-            placeholder="Обрати статус"
-          />
-        </GridItem>
+        {/* Статус повідомлення тепер автоматичний: прибрано селектор */}
 
         <GridItem>
           <TimeAgoComponent value={timeAgo} setTime={setTimeAgo} />

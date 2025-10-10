@@ -11,7 +11,7 @@ import { Profile } from '@/types/profile';
 import { toaster } from '@/components/ui-settings/toaster';
 import dayjs from 'dayjs';
 import { uploadImg } from '@/services/uploadImg';
-import { addMinutesToTimeJS, isValidTime, reading_frameworks, time_frameworks } from '../until';
+import { addMinutesToTimeJS, isValidTime, time_frameworks } from '../until';
 
 type Props = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -19,11 +19,12 @@ type Props = {
   addMessage: (message: MessageType | DateType) => void;
   profile: Profile;
   timeLastSheet?: string;
+  mainProfile?: string | null;
 };
 
-const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLastSheet }) => {
+const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLastSheet, mainProfile = null }) => {
   const [text, setText] = useState('');
-  const [reading, setReading] = useState<string>('undefined');
+  // reading is automatic now
   const [valueTime, setValueTime] = useState<string>('absolute');
   const [time, setTime] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -91,10 +92,11 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
       });
     }
 
+    const isMain = !!mainProfile && (JSON.parse(mainProfile || '{}') as Profile).id === profile.id;
     const baseMessage: MessageType = {
       type: 'message',
       ...(text && { text }),
-      ...(reading && { reading }),
+      ...(isMain ? {} : { reading: 'y' }),
       ...(serTime && { time: serTime }),
       ...(_url && { img: _url }),
       user: {
@@ -122,14 +124,7 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
         <GridItem>
           <TimeComponent value={time} setTime={setTime} valueTime={valueTime} />
         </GridItem>
-        <GridItem>
-          <SelectedComponent
-            set={setReading}
-            frameworks={reading_frameworks}
-            title="Статус повідомлення"
-            placeholder="Обрати статус"
-          />
-        </GridItem>
+        {/* Статус повідомлення тепер автоматичний: прибрано селектор */}
 
         <GridItem colSpan={2}>
           <TextareaComponent setText={setText} value={text} />

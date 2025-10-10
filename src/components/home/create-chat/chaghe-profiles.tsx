@@ -11,6 +11,8 @@ type Props = {
   selection: Profile[];
   setSelection: (user: Profile[]) => void;
   setSelectedProfile: (user: string) => void;
+  mainProfile?: string | null;
+  setMainProfile?: (user: string | null) => void;
 };
 
 const DrawerComponent: React.FC<PropsDrawerComponent> = ({ selection, setSelection }) => {
@@ -41,15 +43,16 @@ const DrawerComponent: React.FC<PropsDrawerComponent> = ({ selection, setSelecti
   );
 };
 
-const ChagheProfiles: React.FC<Props> = ({ selection, setSelection, setSelectedProfile }) => {
+const ChagheProfiles: React.FC<Props> = ({ selection, setSelection, setSelectedProfile, mainProfile, setMainProfile }) => {
   const members = createListCollection({
     items: selection,
     itemToString: (item) => item.name,
     itemToValue: (item) => JSON.stringify(item),
   });
   return (
-    <Grid templateColumns="1fr 200px" gap="6">
-      <SelectProfile members={members} setSelectedProfile={setSelectedProfile} />
+    <Grid templateColumns="1fr 1fr 200px" gap="6">
+      <SelectProfile members={members} setSelectedProfile={setSelectedProfile} title="Профіль відправника" />
+      <SelectProfile members={members} setSelectedProfile={(val) => setMainProfile && setMainProfile(val)} title="Головний профіль (без статусу)" />
       <DrawerComponent selection={selection} setSelection={setSelection} />
     </Grid>
   );
