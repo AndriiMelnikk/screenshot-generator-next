@@ -38,9 +38,7 @@ const Messages: React.FC<Props> = ({
 
   if (lastSheet.length) {
     timeLastSheet = lastSheet[lastSheet.length - 1]?.time;
-  }
-
-  if (lastSheet_0.length) {
+  } else if (lastSheet_0.length) {
     timeLastSheet = lastSheet_0[lastSheet_0.length - 1]?.time;
   }
 
@@ -51,7 +49,7 @@ const Messages: React.FC<Props> = ({
 
         if (sheet.length === 0) return [...sheet, message];
 
-        if (!forwarded) return [...sheet, message];
+        if (!forwarded) return [...sheet, message];        
 
         const lastMessage = sheet[sheet.length - 1];
 
@@ -59,7 +57,7 @@ const Messages: React.FC<Props> = ({
           return [...sheet, message];
         }
 
-        if (lastMessage.user.id === message.user.id) {
+        if (lastMessage.user.id === message.user.id && !message.user?.view) {
           const updatedLastMessage: MessageType = {
             ...lastMessage,
             forwarded: [

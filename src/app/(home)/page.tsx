@@ -26,6 +26,12 @@ export type DateType = {
   type: 'date';
   text: string;
   time?: string;
+  user?:{
+    id: string;
+    nikname: string;
+    img: string;
+    view: boolean;
+  };
 };
 
 export default function Home() {
@@ -60,7 +66,7 @@ export default function Home() {
         </Button>
       </Center>
 
-      <Grid templateColumns="640px 1fr" gap="6">
+      <Grid templateColumns="550px 1fr" gap="6">
         <Chat ref={ref} messages={message_to_screenshot} />
         <CreateChat
           sheets={sheets}

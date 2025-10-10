@@ -14,8 +14,6 @@ interface Props {
 }
 
 const HeaderComponent: React.FC<Props> = ({ user, timeAgo, reading, time, forwarded }) => {
-
-  console.log(time)
   return (
 
     <Flex justify="space-between" align="flex-start">

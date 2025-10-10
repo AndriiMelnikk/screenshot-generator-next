@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 
-import { Box, Button, createListCollection, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Button, ButtonGroup, createListCollection, Grid, GridItem } from '@chakra-ui/react';
 import TextareaComponent from './textarea';
 import TimeComponent from './time';
 import ImgComponent from './ImgUpload';
@@ -108,20 +108,20 @@ const CompnentMessages: React.FC<Props> = ({
     }
 
     const isSameUser = sheet.length > 0 && sheet[sheet.length - 1]?.user?.id === profile.id;
-        const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10)
+    const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10)
     
-        let viewAva = false
-    
-    
-        if (!isSameUser) {
-          viewAva = true;
-        }
-        else if (!timeAva) {
-          viewAva = true;
-        }
-        else {
-          viewAva = false;
-        }
+    let viewAva = false
+
+
+    if (!isSameUser) {
+      viewAva = true;
+    }
+    else if (!timeAva) {
+      viewAva = true;
+    }
+    else {
+      viewAva = false;
+    }
         
     let _url = '';
 
@@ -149,7 +149,7 @@ const CompnentMessages: React.FC<Props> = ({
             id: profileForwarded.id,
             nikname: `${profileForwarded.name} ${profileForwarded.lastname}`,
             img: profileForwarded.img,
-            view: !isSameUser,
+            view: true,
           },
           ...(text && { text }),
           ...(_url && { img: _url }),
@@ -204,7 +204,10 @@ const CompnentMessages: React.FC<Props> = ({
         </GridItem>
 
       </Grid>
-      <Button onClick={add}>Додати повідомлення</Button>
+      <ButtonGroup size="sm">
+        <Button onClick={add}>Додати повідомлення</Button>
+        <Button colorPalette="red" variant="outline">Видалити останнє повідомлення</Button>
+      </ButtonGroup>
     </Box>
   );
 };

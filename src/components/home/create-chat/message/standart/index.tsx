@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 
-import { Box, Button, Grid, GridItem } from '@chakra-ui/react';
+import { Box, Button, ButtonGroup, Grid, GridItem } from '@chakra-ui/react';
 import SelectedComponent from './select';
 import TextareaComponent from './textarea';
 import TimeComponent from './time';
@@ -22,19 +22,25 @@ type Props = {
   mainProfile?: string | null;
 };
 
-const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLastSheet, mainProfile = null }) => {
+const errM = (text: string) =>
+  toaster.create({
+    description: text,
+    type: 'error',
+    closable: true,
+  });
+
+const CompnentMessages: React.FC<Props> = ({
+  addMessage,
+  profile,
+  sheet,
+  timeLastSheet,
+  mainProfile = null,
+}) => {
   const [text, setText] = useState('');
   // reading is automatic now
   const [valueTime, setValueTime] = useState<string>('absolute');
   const [time, setTime] = useState('');
   const [file, setFile] = useState<File | null>(null);
-
-  const errM = (text: string) =>
-    toaster.create({
-      description: text,
-      type: 'error',
-      closable: true,
-    });
 
   const add = async () => {
     let serTime = time;
@@ -85,21 +91,18 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
 
     const isSameUser = sheet.length > 0 && sheet[sheet.length - 1]?.user?.id === profile.id;
 
-    const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10)
+    const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10);
 
-    let viewAva = false
-
+    let viewAva = false;
 
     if (!isSameUser) {
       viewAva = true;
-    }
-    else if (!timeAva) {
+    } else if (!timeAva) {
       viewAva = true;
-    }
-    else {
+    } else {
       viewAva = false;
     }
-    
+
     let _url = '';
 
     if (file) {
@@ -113,7 +116,7 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
       type: 'message',
       ...(text && { text }),
       ...(isMain ? {} : { reading: 'y' }),
-      ...(time && { time: serTime}),
+      ...(time && { time: serTime }),
       ...(_url && { img: _url }),
       user: {
         id: profile.id,
@@ -128,7 +131,7 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
 
   return (
     <Box>
-      <Grid  templateColumns="repeat(3, 1fr)" gap="6" mb="20px">
+      <Grid templateColumns="repeat(3, 1fr)" gap="6" mb="20px">
         <GridItem>
           <SelectedComponent
             set={setValueTime}
@@ -147,9 +150,13 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
         <GridItem colSpan={2}>
           <TextareaComponent setText={setText} value={text} />
         </GridItem>
-
       </Grid>
-      <Button onClick={add}>Додати повідомлення</Button>
+      <ButtonGroup size="sm">
+        <Button onClick={add}>Додати повідомлення</Button>
+        <Button colorPalette="red" variant="outline">
+          Видалити останнє повідомлення
+        </Button>
+      </ButtonGroup>
     </Box>
   );
 };

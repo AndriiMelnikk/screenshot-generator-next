@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 
-import { Button, Flex, Input } from '@chakra-ui/react';
+import { Button, ButtonGroup, Flex, Input } from '@chakra-ui/react';
 import { DateType, MessageType } from '@/app/(home)/page';
 import { toaster } from '@/components/ui-settings/toaster';
 
@@ -30,7 +30,10 @@ const CompnentData: React.FC<Props> = ({ addMessage, sheet }) => {
       <Flex direction="column" gap="20px" mb="20px">
         <Input value={value} onChange={(e) => setValue(e.target.value)} placeholder="24 червня" />
       </Flex>
-      <Button onClick={add}>Додати повідомлення</Button>
+      <ButtonGroup size="sm">
+        <Button onClick={add}>Додати повідомлення</Button>
+        <Button colorPalette="red" variant="outline">Видалити останнє повідомлення</Button>
+      </ButtonGroup>
     </>
   );
 };
