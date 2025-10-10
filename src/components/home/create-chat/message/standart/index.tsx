@@ -17,6 +17,7 @@ type Props = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   sheet: (any | MessageType)[];
   addMessage: (message: MessageType | DateType) => void;
+  removeMessage: () => void;
   profile: Profile;
   timeLastSheet?: string;
   mainProfile?: string | null;
@@ -34,6 +35,7 @@ const CompnentMessages: React.FC<Props> = ({
   profile,
   sheet,
   timeLastSheet,
+  removeMessage,
   mainProfile = null,
 }) => {
   const [text, setText] = useState('');
@@ -129,6 +131,7 @@ const CompnentMessages: React.FC<Props> = ({
     addMessage(baseMessage);
   };
 
+
   return (
     <Box>
       <Grid templateColumns="repeat(3, 1fr)" gap="6" mb="20px">
@@ -153,7 +156,7 @@ const CompnentMessages: React.FC<Props> = ({
       </Grid>
       <ButtonGroup size="sm">
         <Button onClick={add}>Додати повідомлення</Button>
-        <Button colorPalette="red" variant="outline">
+        <Button colorPalette="red" variant="outline" onClick={removeMessage}>
           Видалити останнє повідомлення
         </Button>
       </ButtonGroup>

@@ -9,9 +9,10 @@ type Props = {
   addMessage: (message: MessageType | DateType) => void;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   sheet: (any | MessageType)[];
+    removeMessage: () => void;
 };
 
-const CompnentData: React.FC<Props> = ({ addMessage, sheet }) => {
+const CompnentData: React.FC<Props> = ({ addMessage, sheet ,removeMessage}) => {
   const [value, setValue] = useState('');
 
   const add = () => {
@@ -32,7 +33,7 @@ const CompnentData: React.FC<Props> = ({ addMessage, sheet }) => {
       </Flex>
       <ButtonGroup size="sm">
         <Button onClick={add}>Додати повідомлення</Button>
-        <Button colorPalette="red" variant="outline">Видалити останнє повідомлення</Button>
+        <Button colorPalette="red" variant="outline" onClick={removeMessage}>Видалити останнє повідомлення</Button>
       </ButtonGroup>
     </>
   );

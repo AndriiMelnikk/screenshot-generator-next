@@ -79,6 +79,14 @@ const Messages: React.FC<Props> = ({
     );
   };
 
+  const removeMessage =() =>{
+     setSheet((prevSheets) => prevSheets.map((sheet, index) => {
+       if (index !== selectedSheet) return sheet;
+
+       return sheet.slice(0, -1)
+     }))
+  }
+
   return (
     <Box>
       <Center>
@@ -106,6 +114,7 @@ const Messages: React.FC<Props> = ({
         {box === 'Повідомлення' && (
           <CompnenStandart
             addMessage={addMessage}
+            removeMessage={removeMessage}
             profile={profile}
             sheet={mainSheet}
             timeLastSheet={timeLastSheet}
@@ -115,6 +124,7 @@ const Messages: React.FC<Props> = ({
         {box === 'Переслене повідомлення' && (
           <CompnentForwarded
             addMessage={addMessage}
+               removeMessage={removeMessage}
             profile={profile}
             sheet={mainSheet}
             selection={selection}
@@ -122,7 +132,7 @@ const Messages: React.FC<Props> = ({
             mainProfile={mainProfile}
           />
         )}
-        {box === 'Встановити дату' && <CompnentData addMessage={addMessage} sheet={mainSheet} />}
+        {box === 'Встановити дату' && <CompnentData addMessage={addMessage} sheet={mainSheet}    removeMessage={removeMessage} />}
       </Box>
     </Box>
   );
