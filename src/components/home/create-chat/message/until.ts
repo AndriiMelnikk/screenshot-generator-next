@@ -46,4 +46,20 @@ const addMinutesToTimeJS = (time: string, minutes: number): string => {
   return `${String(newHours).padStart(2, '0')}:${String(newMinutes).padStart(2, '0')}`;
 };
 
-export { reading_frameworks, time_frameworks, isValidTime, addMinutesToTimeJS };
+function checkTimeDifference(time1: string, time2: string, minutes: number): boolean {
+  // Парсимо час у години і хвилини
+  const [h1, m1] = time1.split(':').map(Number);
+  const [h2, m2] = time2.split(':').map(Number);
+
+  // Переводимо у хвилини
+  const total1 = h1 * 60 + m1;
+  const total2 = h2 * 60 + m2;
+
+  // Різниця у хвилинах
+  const diff = total2 - total1;
+
+  // Якщо час2 більший на minutes або більше → false, інакше → true
+  return diff < minutes;
+}
+
+export { reading_frameworks, time_frameworks, isValidTime, addMinutesToTimeJS ,checkTimeDifference};

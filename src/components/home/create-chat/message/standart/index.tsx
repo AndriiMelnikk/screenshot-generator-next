@@ -11,7 +11,7 @@ import { Profile } from '@/types/profile';
 import { toaster } from '@/components/ui-settings/toaster';
 import dayjs from 'dayjs';
 import { uploadImg } from '@/services/uploadImg';
-import { addMinutesToTimeJS, isValidTime, time_frameworks } from '../until';
+import { addMinutesToTimeJS, checkTimeDifference, isValidTime, time_frameworks } from '../until';
 
 type Props = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -84,6 +84,22 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
     }
 
     const isSameUser = sheet.length > 0 && sheet[sheet.length - 1]?.user?.id === profile.id;
+
+    const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10)
+
+    let viewAva = false
+
+
+    if (!isSameUser) {
+      viewAva = true;
+    }
+    else if (!timeAva) {
+      viewAva = true;
+    }
+    else {
+      viewAva = false;
+    }
+    
     let _url = '';
 
     if (file) {
@@ -97,13 +113,13 @@ const CompnentMessages: React.FC<Props> = ({ addMessage, profile, sheet, timeLas
       type: 'message',
       ...(text && { text }),
       ...(isMain ? {} : { reading: 'y' }),
-      ...(serTime && { time: serTime }),
+      ...(time && { time: serTime}),
       ...(_url && { img: _url }),
       user: {
         id: profile.id,
         nikname: `${profile.name} ${profile.lastname}`,
         img: profile.img,
-        view: !isSameUser,
+        view: viewAva,
       },
     };
 

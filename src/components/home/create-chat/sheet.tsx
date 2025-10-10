@@ -92,7 +92,7 @@ const Sheet: React.FC<Props> = ({ sheets, setSelectedSheet, setSheet }) => {
     <Grid templateColumns="1fr 200px" gap="6">
       <SelectScreenshot frameworks={frameworks} setSelectedSheet={setSelectedSheet} />
       <Button variant="outline" onClick={createSheet}>
-        Новий ист
+        Новий лист
       </Button>
     </Grid>
   );

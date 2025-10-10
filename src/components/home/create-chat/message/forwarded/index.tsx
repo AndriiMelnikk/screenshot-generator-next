@@ -13,7 +13,7 @@ import SelectProfile from '@/components/ui/selectProfile';
 import SelectedComponent from './select';
 import dayjs from 'dayjs';
 import TimeAgoComponent from './timeAgo';
-import { addMinutesToTimeJS, isValidTime, time_frameworks } from '../until';
+import { addMinutesToTimeJS, checkTimeDifference, isValidTime, time_frameworks } from '../until';
 
 type Props = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -108,6 +108,21 @@ const CompnentMessages: React.FC<Props> = ({
     }
 
     const isSameUser = sheet.length > 0 && sheet[sheet.length - 1]?.user?.id === profile.id;
+        const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10)
+    
+        let viewAva = false
+    
+    
+        if (!isSameUser) {
+          viewAva = true;
+        }
+        else if (!timeAva) {
+          viewAva = true;
+        }
+        else {
+          viewAva = false;
+        }
+        
     let _url = '';
 
     if (file) {
@@ -125,7 +140,7 @@ const CompnentMessages: React.FC<Props> = ({
         id: profile.id,
         nikname: `${profile.name} ${profile.lastname}`,
         img: profile.img,
-        view: !isSameUser,
+        view: viewAva,
       },
       forwarded: [
         {
@@ -139,7 +154,7 @@ const CompnentMessages: React.FC<Props> = ({
           ...(text && { text }),
           ...(_url && { img: _url }),
           ...(timeAgo && { timeAgo }),
-          ...(isMain ? {} : { reading: 'y' }),
+          ...(isMain ? {} : { reading: 'n' }),
         },
       ],
     };
@@ -167,10 +182,6 @@ const CompnentMessages: React.FC<Props> = ({
         <GridItem>
           <TimeComponent value={time} setTime={setTime} valueTime={valueTime} />
         </GridItem>
-
-        {/* Статус повідомлення тепер автоматичний: прибрано селектор */}
-
-     
           
          <GridItem>
           <TimeAgoComponent value={timeAgo} setTime={setTimeAgo} />
@@ -183,7 +194,8 @@ const CompnentMessages: React.FC<Props> = ({
             setSelectedProfile={setSelectedProfile}
           />
         </GridItem>
-                        <GridItem>
+
+        <GridItem>
           <ImgComponent setFile={setFile} />
         </GridItem>
 
