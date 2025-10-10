@@ -50,7 +50,7 @@ const ChagheProfiles: React.FC<Props> = ({ selection, setSelection, setSelectedP
     itemToValue: (item) => JSON.stringify(item),
   });
   return (
-    <Grid templateColumns="1fr 1fr 200px" gap="6">
+    <Grid templateColumns="1fr 1fr 200px" gap="6" alignItems="flex-end">
       <SelectProfile members={members} setSelectedProfile={setSelectedProfile} title="Профіль відправника" />
       <SelectProfile members={members} setSelectedProfile={(val) => setMainProfile && setMainProfile(val)} title="Головний профіль (без статусу)" />
       <DrawerComponent selection={selection} setSelection={setSelection} />

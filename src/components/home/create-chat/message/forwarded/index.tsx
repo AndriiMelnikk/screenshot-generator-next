@@ -155,7 +155,7 @@ const CompnentMessages: React.FC<Props> = ({
 
   return (
     <Box>
-      <Grid templateRows="50px 50px 50px" templateColumns="repeat(4, 1fr)" gap="6" mb="20px">
+      <Grid  templateColumns="repeat(3, 1fr)" gap="6" mb="20px">
         <GridItem>
           <SelectedComponent
             set={setValueTime}
@@ -170,24 +170,27 @@ const CompnentMessages: React.FC<Props> = ({
 
         {/* Статус повідомлення тепер автоматичний: прибрано селектор */}
 
-        <GridItem>
+     
+          
+         <GridItem>
           <TimeAgoComponent value={timeAgo} setTime={setTimeAgo} />
         </GridItem>
 
-        <GridItem colSpan={2} rowSpan={2}>
-          <TextareaComponent setText={setText} value={text} />
-        </GridItem>
-        <GridItem>
-          <ImgComponent setFile={setFile} />
-        </GridItem>
-
-        <GridItem>
+        <GridItem colSpan={2}>
           <SelectProfile
             members={members}
             title="Оберіть профіль"
             setSelectedProfile={setSelectedProfile}
           />
         </GridItem>
+                        <GridItem>
+          <ImgComponent setFile={setFile} />
+        </GridItem>
+
+        <GridItem colSpan={2}>
+          <TextareaComponent setText={setText} value={text} />
+        </GridItem>
+
       </Grid>
       <Button onClick={add}>Додати повідомлення</Button>
     </Box>
