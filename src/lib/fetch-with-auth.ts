@@ -1,15 +1,18 @@
 import { API_PATH, PATH } from '@/constants/paths';
-import { STORAGE_KEYS } from '@/constants/storage';
+import { STORAGE_KEYS } from '@/constants/client-storage';
 
 interface FetchWithAuthOptions extends RequestInit {
   params?: Record<string, string | number | boolean>;
 }
 
-export async function fetchWithAuth<T = any>(
+export async function fetchWithAuth<T = unknown>(
   url: string,
   options: FetchWithAuthOptions = {}
 ): Promise<T> {
-  let token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+  let token: string | null = null;
+  if (typeof window !== 'undefined') {
+    token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+  }
 
   if (options.params) {
     const urlObj = new URL(url, window.location.origin);
@@ -22,17 +25,26 @@ export async function fetchWithAuth<T = any>(
   const makeRequest = async (tokenToUse: string | null) => {
     const headers: HeadersInit = {
       ...(options.headers || {}),
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(
+        options.body && !(options.body instanceof FormData)
+          ? { 'Content-Type': 'application/json' }
+          : {}
+      ),
       ...(tokenToUse ? { Authorization: `Bearer ${tokenToUse}` } : {}),
     };
 
-    return fetch(url, { ...options, headers });
+    const body =
+      options.body && !(options.body instanceof FormData)
+        ? JSON.stringify(options.body)
+        : options.body;
+
+    return fetch(url, { ...options, headers, body });
   };
 
   let res = await makeRequest(token);
 
   const newAccessToken = res.headers.get('x-access-token');
-  if (newAccessToken && newAccessToken !== token) {
+  if (newAccessToken && newAccessToken !== token && typeof window !== 'undefined') {
     localStorage.setItem(STORAGE_KEYS.TOKEN, newAccessToken);
     token = newAccessToken;
   }
@@ -41,20 +53,26 @@ export async function fetchWithAuth<T = any>(
     const refreshRes = await fetch(API_PATH.refresh, { method: 'POST' });
 
     if (!refreshRes.ok) {
-      localStorage.removeItem(STORAGE_KEYS.TOKEN);
-      window.location.href = PATH.login;
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(STORAGE_KEYS.TOKEN);
+        window.location.href = PATH.login;
+      }
       throw new Error('Unauthorized');
     }
 
     const refreshData = await refreshRes.json();
     token = refreshData.token;
     if (!token) {
-      localStorage.removeItem(STORAGE_KEYS.TOKEN);
-      window.location.href = PATH.login;
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(STORAGE_KEYS.TOKEN);
+        window.location.href = PATH.login;
+      }
       throw new Error('Unauthorized');
     }
 
-    localStorage.setItem(STORAGE_KEYS.TOKEN, token);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(STORAGE_KEYS.TOKEN, token);
+    }
 
     res = await makeRequest(token);
   }

@@ -1,6 +1,5 @@
-import { JWT_SECRET } from '@/constants/storage';
 import { NextRequest } from 'next/server';
-import { jwtVerify } from 'jose';
+import { verifyAccessToken } from '@/lib/jwt';
 
 interface Res {
   id: string;
@@ -11,8 +10,7 @@ interface Res {
 const getPayload: (req: NextRequest) => Promise<Res> = async (req: NextRequest) => {
   const authHeader = req.headers.get('authorization');
   const accessToken = authHeader?.split(' ')[1];
-  const secretKey = new TextEncoder().encode(JWT_SECRET);
-  const { payload } = await jwtVerify(accessToken!, secretKey);
+  const { payload } = await verifyAccessToken(accessToken!);
 
   return {
     id: payload.id as string,

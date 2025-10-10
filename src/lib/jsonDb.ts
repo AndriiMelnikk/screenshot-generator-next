@@ -16,10 +16,13 @@ export async function readDB<T = any>(): Promise<T> {
   return JSON.parse(data);
 }
 
-// Запис нових даних
+// Запис нових даних (атомарно через тимчасовий файл)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function writeDB(data: any): Promise<void> {
-  await fs.writeFile(DB_PATH, JSON.stringify(data, null, 2), 'utf-8');
+  const tmpPath = DB_PATH + '.tmp';
+  const json = JSON.stringify(data, null, 2);
+  await fs.writeFile(tmpPath, json, 'utf-8');
+  await fs.rename(tmpPath, DB_PATH);
 }
 
 // Додавання елемента в масив
@@ -87,8 +90,9 @@ export async function addToCollection<T extends Record<string, any>>(
 // пошук елемента
 export interface GetOptions {
   ids?: string[]; // шлях до конкретного елемента по id
+  // Масив умов: будь-яка умова може збігтись (OR). Кожна умова — набір полів (AND всередині)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  filter?: Record<string, any>; // поля для пошуку
+  filter?: Array<Record<string, any>>;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -129,12 +133,11 @@ export async function getCollection<T extends Record<string, any>>(
     }
   }
 
-  // 🔍 Нова логіка фільтрації
-  if (options.filter?.length) {
+  // 🔍 Логіка фільтрації: OR по умовах, AND всередині кожної умови
+  if (Array.isArray(options.filter) && options.filter.length > 0) {
     result = result.filter((item) => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return options.filter!.some((condition: Record<string, any>) => {
-        return Object.entries(condition).some(([key, value]) => {
+      return options.filter!.some((condition) => {
+        return Object.entries(condition).every(([key, value]) => {
           const fieldValue = item[key];
           if (typeof fieldValue === 'string' && typeof value === 'string') {
             return fieldValue.toLowerCase().includes(value.toLowerCase());

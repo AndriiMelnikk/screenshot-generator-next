@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { jwtVerify, SignJWT } from 'jose';
-import { STORAGE_KEYS, JWT_SECRET, REFRESH_SECRET } from '@/constants/storage';
+import { STORAGE_KEYS } from '@/constants/storage';
+import { ACCESS_COOKIE, TOKEN_TTL } from '@/constants/server-secrets';
+import { createAccessToken, verifyRefreshToken, type JwtUser } from '@/lib/jwt';
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,27 +10,29 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: 'Refresh токен відсутній' }, { status: 401 });
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let payload: any;
     try {
-      const { payload: verifiedPayload } = await jwtVerify(
-        refreshToken,
-        new TextEncoder().encode(REFRESH_SECRET)
-      );
-      payload = verifiedPayload;
+      const { payload } = await verifyRefreshToken(refreshToken);
+      const claims = payload as Partial<JwtUser>;
+      if (!claims.id || !claims.name) {
+        return NextResponse.json({ message: 'Недійсний refresh токен' }, { status: 401 });
+      }
+
+      const newAccessToken = await createAccessToken({ id: claims.id, name: claims.name });
+
+      const res = NextResponse.json({ token: newAccessToken });
+      res.cookies.set({
+        name: ACCESS_COOKIE,
+        value: newAccessToken,
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: TOKEN_TTL.accessCookieSeconds,
+        path: '/',
+      });
+      return res;
     } catch {
       return NextResponse.json({ message: 'Недійсний refresh токен' }, { status: 401 });
     }
-
-    const newAccessToken = await new SignJWT({
-      id: payload.id,
-      name: payload.name,
-    })
-      .setProtectedHeader({ alg: 'HS256' })
-      .setExpirationTime('1h')
-      .sign(new TextEncoder().encode(JWT_SECRET));
-
-    return NextResponse.json({ token: newAccessToken });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
     return NextResponse.json({ message }, { status: 500 });

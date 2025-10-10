@@ -1,7 +1,8 @@
 import { API_PATH } from '@/constants/paths';
 import { fetchWithAuth } from '@/lib/fetch-with-auth';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type UploadResponse = { url: string };
+
 export async function uploadImg(img: File) {
   const formData = new FormData();
   formData.append('file', img);
@@ -19,24 +20,26 @@ export async function uploadImg(img: File) {
     throw new Error(data.message || 'Помилка збереження фотографії');
   }
 
-  const { url } = await res.json();
+  const { url } = (await res.json()) as UploadResponse;
   return url;
 }
 
-export async function countImg() {
-  const res = await fetchWithAuth(API_PATH.uploadPhoto, {
+export type CountResponse = { count: number };
+
+export async function countImg(): Promise<number> {
+  const res = await fetchWithAuth<CountResponse>(API_PATH.uploadPhoto, {
     method: 'GET',
   });
 
   return res.count;
 }
 
-export async function cleanCachImg() {
-  const res = await fetchWithAuth(API_PATH.uploadPhoto, {
+export type CleanCacheResponse = { message: string; deletedCount?: number };
+
+export async function cleanCachImg(): Promise<CleanCacheResponse> {
+  const res = await fetchWithAuth<CleanCacheResponse>(API_PATH.uploadPhoto, {
     method: 'DELETE',
   });
-
-  console.log(res);
 
   return res;
 }

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { jwtVerify, SignJWT } from 'jose';
 import { API_PATH_PREFIX } from '@/constants/paths';
-import { STORAGE_KEYS, JWT_SECRET, REFRESH_SECRET } from '@/constants/storage';
+import { STORAGE_KEYS } from '@/constants/storage';
+import { ACCESS_COOKIE, TOKEN_TTL } from '@/constants/server-secrets';
+import { verifyAccessToken, verifyRefreshToken, createAccessToken, type JwtUser } from '@/lib/jwt';
 
 export async function middleware(req: NextRequest) {
   if (!req.nextUrl.pathname.startsWith(API_PATH_PREFIX)) return NextResponse.next();
@@ -15,31 +16,40 @@ export async function middleware(req: NextRequest) {
     return NextResponse.json({ message: 'Необхідно авторизуватися' }, { status: 401 });
   }
 
-  const secretKey = new TextEncoder().encode(JWT_SECRET);
-  const refreshSecretKey = new TextEncoder().encode(REFRESH_SECRET);
-
   try {
-    const { payload } = await jwtVerify(accessToken!, secretKey);
+    const { payload } = await verifyAccessToken(accessToken!);
+    const claims = payload as Partial<JwtUser>;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (req as any).user = payload;
+    (req as any).user = claims;
     return NextResponse.next();
   } catch {
     if (refreshToken) {
       try {
-        const { payload: refreshPayload } = await jwtVerify(refreshToken, refreshSecretKey);
+        const { payload } = await verifyRefreshToken(refreshToken);
+        const claims = payload as Partial<JwtUser>;
+        if (!claims.id || !claims.name) {
+          return NextResponse.json({ message: 'Недійсний refresh токен' }, { status: 401 });
+        }
 
-        const newAccessToken = await new SignJWT({
-          id: refreshPayload.id,
-          name: refreshPayload.name,
-        })
-          .setProtectedHeader({ alg: 'HS256' })
-          .setExpirationTime('1h')
-          .sign(secretKey);
+        const newAccessToken = await createAccessToken({
+          id: claims.id,
+          name: claims.name,
+        });
 
         const response = NextResponse.next();
         response.headers.set('x-access-token', newAccessToken);
+        // Also set a short-lived access cookie for SSR/fetch without localStorage
+        response.cookies.set({
+          name: ACCESS_COOKIE,
+          value: newAccessToken,
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: process.env.NODE_ENV === 'production',
+          maxAge: TOKEN_TTL.accessCookieSeconds,
+          path: '/',
+        });
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (req as any).user = refreshPayload;
+        (req as any).user = claims;
         return response;
       } catch {
         console.log('Недійсний refresh токен');

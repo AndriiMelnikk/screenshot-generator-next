@@ -11,25 +11,22 @@ interface ChatProps {
 
 const Chat = React.forwardRef<HTMLDivElement, ChatProps>(({ messages }, ref) => {
   return (
-    <Box overflow="scroll" height="80vh" width="100%" border="1px solid grey" borderRadius="30px">
+    <Box overflow="auto" height="80vh" width="100%" bg="#F5F6F8" p="12px">
       <div ref={ref}>
         <Flex
-          gap="24px"
           flexDirection="column"
-          zoom="0.8"
-          width="587px"
-          p="20px"
-          pr="63px"
-          backgroundColor="white"
+          width="640px"
+          p="16px"
+          bg="#FFFFFF"
+          borderRadius="12px"
+          fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
         >
           <For each={messages}>
             {(item, index) =>
               item.type == 'message' ? (
-                <div key={index}>
-                  <MessageComponent {...item} />
-                </div>
+                <MessageComponent key={index} {...item} />
               ) : (
-                <DateComponent text={item.text} />
+                <DateComponent key={`date-${index}`} text={item.text} />
               )
             }
           </For>

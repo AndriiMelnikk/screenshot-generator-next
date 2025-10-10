@@ -12,26 +12,26 @@ const ContentComponent: React.FC<Props> = ({ text, img, forwarded, user }) => {
     <Flex justify="space-between" align="flex-start" direction="column">
       {img && (
         <Box
-          borderRadius="20px"
-          border="1px solid translate"
-          borderColor="red.800"
+          borderRadius="16px"
+          border="none"
           overflow="hidden"
-          width="80%"
+          width="auto"
           minH="150px"
           maxH="300px"
-          mb="15px"
-          mt="5px"
+          mb="12px"
+          mt="6px"
         >
-          <Image height="100%" width="100%" src={img}  alt="photo"/>
+          <Image height="100%" width="100%" src={img} alt="photo"/>
         </Box>
       )}
 
       {text && (
         <Text
-          lineHeight="21px"
-          letterSpacing="-1px"
-          maxW="85%"
-          marginTop={forwarded && user ? '-30px' : '-8px'}
+          fontSize="14px"
+          lineHeight="1.45"
+          color="#222"
+          maxW="520px"
+          mt={forwarded && user ? '-2px' : '0'}
           whiteSpace="pre-line"
         >
           {text}

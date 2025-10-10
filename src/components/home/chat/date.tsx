@@ -6,13 +6,19 @@ type Props = {
 
 const DateComponent: React.FC<Props> = ({ text }) => {
   return (
-    <>
-      <Center>
-        <Text lineHeight="20px" letterSpacing="-1px" color="gray.500">
-          {text}
-        </Text>
-      </Center>
-    </>
+    <Center my="14px">
+      <Text
+        fontSize="12px"
+        lineHeight="1"
+        color="#6D7885"
+        bg="#EDEEF0"
+        px="10px"
+        py="6px"
+        borderRadius="16px"
+      >
+        {text}
+      </Text>
+    </Center>
   );
 };
 

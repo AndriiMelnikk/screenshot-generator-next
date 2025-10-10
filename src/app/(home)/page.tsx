@@ -59,7 +59,7 @@ export default function Home() {
         </Button>
       </Center>
 
-      <Grid templateColumns="472px 1fr" gap="6">
+      <Grid templateColumns="640px 1fr" gap="6">
         <Chat ref={ref} messages={message_to_screenshot} />
         <CreateChat
           sheets={sheets}

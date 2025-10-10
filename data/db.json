@@ -31,6 +31,25 @@
           "img": "/api/uploads/profiles/img_1759994265114.png"
         }
       ]
+    },
+    {
+      "id": "8149620d-2d3d-466f-b63b-f8af0295a446",
+      "name": "123456",
+      "password": "$2b$10$D.iqAMXBMGaZZI5MADaaXuv3w66MxLG4bTpga7KL61R2ole8pyOka",
+      "profiles": [
+        {
+          "id": "fa4f2459-ffb6-4e13-a89e-a142ebad5683",
+          "name": "1234",
+          "lastname": "1234",
+          "img": "/api/uploads/profiles/img_1760089331991.png"
+        },
+        {
+          "id": "4c113a62-88d2-4414-8ea0-2c808498605d",
+          "name": "4321",
+          "lastname": "4321",
+          "img": "/api/uploads/profiles/img_1760090514231.png"
+        }
+      ]
     }
   ]
 }
