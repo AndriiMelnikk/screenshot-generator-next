@@ -30,12 +30,15 @@ export async function createProfile({ name, lastname, img }: ProfileCreateDTO) {
       body: formData,
     });
 
-    if (!res.ok) {
-      const data = await res.json();
+    // Явно вказуємо тип
+    const response = res as Response;
+
+    if (!response.ok) {
+      const data = await response.json();
       throw new Error(data.message || 'Помилка створення профілю');
     }
 
-    return await res.json();
+    return await response.json();
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Сталася невідома помилка';
     throw new Error(message);
