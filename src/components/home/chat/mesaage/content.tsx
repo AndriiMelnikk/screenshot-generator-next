@@ -22,6 +22,7 @@ const ContentComponent: React.FC<Props> = ({ text, img, forwarded, user, userVie
           border="none"
           overflow="hidden"
           width="auto"
+          maxW="320px"
           minH="150px"
           maxH="300px"
           mb="12px"
