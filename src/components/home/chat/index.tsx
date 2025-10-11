@@ -11,12 +11,12 @@ interface ChatProps {
 
 const Chat = React.forwardRef<HTMLDivElement, ChatProps>(({ messages }, ref) => {
   return (
-    <Box overflow="auto" height="80vh" width="100%" bg="#F5F6F8" p="12px">
+    <Box overflow="auto" height="80vh" width="100%" border="1px solid silver" borderRadius="20px">
       <div ref={ref}>
         <Flex
           flexDirection="column"
-          width="640px"
-          p="16px"
+          width="100%"
+          p="12px 35px 5px 42px"
           bg="#FFFFFF"
           borderRadius="12px"
           fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"

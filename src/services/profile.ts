@@ -22,7 +22,7 @@ export async function createProfile({ name, lastname, img }: ProfileCreateDTO) {
   }
 
   try {
-    const res = await fetch(API_PATH.profile, {
+    const res = await fetchWithAuth(API_PATH.profile, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${localStorage.getItem('auth-token') || ''}`,
@@ -58,7 +58,7 @@ export async function putProfile({ name, lastname, img, id, old_img = '' }: Prof
   }
 
   try {
-    await fetch(API_PATH.profile, {
+    await fetchWithAuth(API_PATH.profile, {
       method: 'PUT',
       headers: {
         Authorization: `Bearer ${localStorage.getItem('auth-token') || ''}`,

@@ -5,11 +5,17 @@ interface Props {
   img?: string;
   forwarded?: boolean;
   user?: boolean;
+  userView?: boolean;
 }
 
-const ContentComponent: React.FC<Props> = ({ text, img, forwarded, user }) => {
+const ContentComponent: React.FC<Props> = ({ text, img, forwarded, user, userView }) => {
   return (
-    <Flex justify="space-between" align="flex-start" direction="column">
+    <Flex
+      justify="space-between"
+      align="flex-start"
+      direction="column"
+      ml={userView ? '0px' : '30px'}
+    >
       {img && (
         <Box
           borderRadius="16px"
@@ -21,18 +27,20 @@ const ContentComponent: React.FC<Props> = ({ text, img, forwarded, user }) => {
           mb="12px"
           mt="6px"
         >
-          <Image height="100%" width="100%" src={img} alt="photo"/>
+          <Image height="100%" width="100%" src={img} alt="photo" />
         </Box>
       )}
 
       {text && (
         <Text
-          fontSize="14px"
-          lineHeight="1.45"
+          fontSize="12px"
+          lineHeight="1.3"
+          letterSpacing="-1px"
           color="#222"
-          maxW="520px"
-          mt={forwarded && user ? '-2px' : '0'}
+          maxW={forwarded ? '335px' : '320px'}
+          mt={forwarded ? '0px' : '-2px'}
           whiteSpace="pre-line"
+          ml="-3px"
         >
           {text}
         </Text>

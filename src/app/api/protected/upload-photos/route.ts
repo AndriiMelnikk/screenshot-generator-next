@@ -5,6 +5,7 @@ import path from 'path';
 import fs from 'fs';
 
 export async function POST(req: NextRequest) {
+
   try {
     const { id: user_id } = await getPayload(req);
     const formData = await req.formData();

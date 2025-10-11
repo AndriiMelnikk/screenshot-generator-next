@@ -110,30 +110,32 @@ const CompnentMessages: React.FC<Props> = ({
     }
 
     const isSameUser = sheet.length > 0 && sheet[sheet.length - 1]?.user?.id === profile.id;
-    const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10)
-    
-    let viewAva = false
+    const timeAva = checkTimeDifference(timeLastSheet || dayjs().format('HH:mm'), serTime, 10);
 
+    let viewAva = false;
 
     if (!isSameUser) {
       viewAva = true;
-    }
-    else if (!timeAva) {
+    } else if (!timeAva) {
       viewAva = true;
-    }
-    else {
+    } else {
       viewAva = false;
     }
-        
+
     let _url = '';
 
     if (file) {
-      await uploadImg(file).then((res) => {
-        _url = res;
-      });
+      await uploadImg(file)
+        .then((res) => {
+          _url = res;
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     }
 
     const isMain = !!mainProfile && (JSON.parse(mainProfile || '{}') as Profile).id === profile.id;
+
     const baseMessage: MessageType = {
       type: 'message',
       ...(isMain ? {} : { reading: 'y' }),
@@ -172,7 +174,7 @@ const CompnentMessages: React.FC<Props> = ({
 
   return (
     <Box>
-      <Grid  templateColumns="repeat(3, 1fr)" gap="6" mb="20px">
+      <Grid templateColumns="repeat(3, 1fr)" gap="6" mb="20px">
         <GridItem>
           <SelectedComponent
             set={setValueTime}
@@ -184,8 +186,8 @@ const CompnentMessages: React.FC<Props> = ({
         <GridItem>
           <TimeComponent value={time} setTime={setTime} valueTime={valueTime} />
         </GridItem>
-          
-         <GridItem>
+
+        <GridItem>
           <TimeAgoComponent value={timeAgo} setTime={setTimeAgo} />
         </GridItem>
 
@@ -204,11 +206,12 @@ const CompnentMessages: React.FC<Props> = ({
         <GridItem colSpan={2}>
           <TextareaComponent setText={setText} value={text} />
         </GridItem>
-
       </Grid>
       <ButtonGroup size="sm">
         <Button onClick={add}>Додати повідомлення</Button>
-        <Button colorPalette="red" variant="outline" onClick={removeMessage}>Видалити останнє повідомлення</Button>
+        <Button colorPalette="red" variant="outline" onClick={removeMessage}>
+          Видалити останнє повідомлення
+        </Button>
       </ButtonGroup>
     </Box>
   );
